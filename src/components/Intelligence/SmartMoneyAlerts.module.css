@@ -1,0 +1,82 @@
+.wrap{display:flex;flex-direction:column;height:100%;overflow:hidden;background:#0a0e13}
+.header{padding:10px 16px;border-bottom:1px solid #1a2535;flex-shrink:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.headerLeft{display:flex;flex-direction:column;gap:3px}
+.title{font-size:13px;font-weight:700;color:#fff}
+.subtitle{font-size:11px;color:#3a4550}
+.tabs{display:flex;gap:2px;background:rgba(255,255,255,0.04);border-radius:6px;padding:2px}
+.tab{padding:4px 11px;background:none;border:none;border-radius:4px;color:#4a5a6a;font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s;white-space:nowrap}
+.tab:hover{color:#fff}
+.tabOn{background:#141f2e;color:#fff}
+
+.alertsTab{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.signalSummary{background:#0d1520;border:1px solid #1a2535;border-radius:10px;padding:12px 14px}
+.signalTitle{font-size:10px;font-weight:700;color:#3a4550;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.signalGrid{display:flex;gap:8px;flex-wrap:wrap}
+.signalChip{background:#0a0e13;border:1px solid;border-radius:7px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;min-width:80px}
+.sigMarket{font-size:11px;font-weight:700;color:#fff}
+.sigScore{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.sigLabel{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.3px}
+
+.alertList{display:flex;flex-direction:column;gap:8px}
+.emptyState{display:flex;flex-direction:column;align-items:center;padding:40px 20px;gap:8px}
+.emptyTitle{font-size:15px;font-weight:700;color:#3a4550}
+.emptySub{font-size:12px;color:#2a3540;text-align:center;line-height:1.5;max-width:280px}
+.alertCard{background:#0d1520;border:1px solid #1a2535;border-radius:10px;padding:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;transition:border-color .12s}
+.alertCard:hover{border-color:#2a3a50}
+.alertInactive{opacity:0.5}
+.alertCardLeft{flex:1;display:flex;flex-direction:column;gap:5px}
+.alertCardTitle{font-size:13px;font-weight:700;color:#fff}
+.alertCardMeta{display:flex;align-items:center;gap:6px;font-size:11px}
+.alertMarket{color:#4a9eff;font-weight:600}
+.alertSep{color:#2a3540}
+.alertThresh{color:#5a6b7d}
+.alertCurrent{font-size:11px;color:#4a5a6a}
+.alertCardRight{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.alertStatus{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px}
+.alertActive{background:rgba(61,214,140,0.1);color:#3dd68c;border:1px solid rgba(61,214,140,0.2)}
+.alertPaused{background:rgba(138,143,152,0.1);color:#5a6b7d;border:1px solid rgba(138,143,152,0.2)}
+.alertActions{display:flex;gap:6px}
+.alertActionBtn{background:none;border:1px solid #1a2535;color:#5a6b7d;padding:3px 8px;border-radius:4px;cursor:pointer;font-size:10px;font-family:inherit;transition:all .12s}
+.alertActionBtn:hover{color:#fff;border-color:#2a3a50}
+
+.createForm{background:#0d1520;border:1px solid rgba(74,158,255,0.2);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.formTitle{font-size:13px;font-weight:700;color:#fff}
+.formRow{display:flex;flex-direction:column;gap:6px}
+.formLabel{font-size:11px;font-weight:600;color:#5a6b7d;display:flex;align-items:baseline;justify-content:space-between}
+.formLabelSub{font-size:10px;color:#3a4550;font-weight:400}
+.formBtns{display:flex;gap:4px;flex-wrap:wrap}
+.formBtn{padding:4px 12px;background:none;border:1px solid #1a2535;border-radius:5px;color:#4a5a6a;font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
+.formBtn:hover{color:#fff}
+.formBtnOn{background:#141f2e;color:#fff;border-color:#2a3a50}
+.formHint{font-size:10px;color:#3a4550}
+.threshWrap{display:flex;align-items:center;gap:10px}
+.threshSlider{flex:1;accent-color:#3dd68c}
+.threshVal{font-size:14px;font-weight:800;color:#fff;min-width:32px;font-variant-numeric:tabular-nums}
+.wouldTrigger{font-size:11px;color:#ffb74d;background:rgba(255,183,77,0.08);border:1px solid rgba(255,183,77,0.2);border-radius:6px;padding:5px 10px}
+.formInput{background:#0a0e13;border:1px solid #1a2535;border-radius:7px;color:#fff;padding:8px 12px;font-size:13px;outline:none;font-family:inherit;width:100%}
+.formInput:focus{border-color:#4a9eff}
+.formActions{display:flex;gap:8px;padding-top:4px}
+.saveBtn{padding:9px 20px;background:#3dd68c;border:none;border-radius:7px;color:#000;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}
+.saveBtn:disabled{opacity:0.5;cursor:not-allowed}
+.cancelBtn{padding:9px 16px;background:none;border:1px solid #1a2535;border-radius:7px;color:#5a6b7d;font-size:13px;cursor:pointer;font-family:inherit}
+.cancelBtn:hover{color:#fff}
+.createBtn{padding:10px;background:rgba(74,158,255,0.06);border:1px dashed rgba(74,158,255,0.3);border-radius:9px;color:#4a9eff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .12s}
+.createBtn:hover{background:rgba(74,158,255,0.1)}
+
+.historyTab{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.histItem{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px 14px;background:#0d1520;border:1px solid #1a2535;border-radius:8px}
+.histItemLeft{display:flex;align-items:flex-start;gap:10px;flex:1}
+.histItemDot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.histItemTitle{font-size:12px;font-weight:600;color:#fff;margin-bottom:3px}
+.histItemMeta{font-size:10px;color:#5a6b7d}
+.histTime{font-size:10px;color:#3a4550;white-space:nowrap;flex-shrink:0}
+
+.howTab{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.howStep{display:flex;align-items:flex-start;gap:14px;padding:14px;background:#0d1520;border:1px solid #1a2535;border-radius:10px}
+.howNum{font-size:11px;font-weight:800;color:#3dd68c;font-family:monospace;flex-shrink:0;margin-top:2px}
+.howTitle{font-size:13px;font-weight:700;color:#fff;margin-bottom:5px}
+.howBody{font-size:12px;color:#5a6b7d;line-height:1.6}
+
+.footer{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-top:1px solid #1a2535;flex-shrink:0;flex-wrap:wrap;gap:8px}
+.footerNote{font-size:10px;color:#3a4550}
+.footerCount{font-size:10px;color:#3a4550}

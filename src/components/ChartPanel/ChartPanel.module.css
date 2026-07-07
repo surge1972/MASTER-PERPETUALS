@@ -1,0 +1,17 @@
+.wrapper { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+.chartTabs { display: flex; gap: 4px; padding: 6px 12px; border-bottom: 1px solid var(--border);
+  flex-shrink: 0; }
+.chartTab { padding: 4px 10px; background: none; border: none; color: var(--text-muted);
+  font-size: 12px; cursor: pointer; border-radius: 3px; font-family: var(--font); }
+.chartTab:hover { color: #fff; background: var(--panel-light); }
+.chart { flex: 1; min-height: 0; }
+.chartTabActive { color: #fff !important; background: var(--panel) !important; }
+.depthBtn { margin-left: auto; border: 1px solid var(--border) !important; border-radius: 3px; }
+
+@media (max-width: 768px) {
+  .wrapper { flex: 1; min-height: 0; }
+  .chartTabs { padding: 4px 8px; overflow-x: auto; scrollbar-width: none; }
+  .chartTabs::-webkit-scrollbar { display: none; }
+  .chartTab { padding: 4px 8px; font-size: 11px; }
+  .chart { flex: 1; min-height: 0; }
+}

@@ -1,0 +1,62 @@
+.page { padding: 20px; overflow-y: auto; height: 100%; }
+.hero { display: flex; justify-content: space-between; align-items: center;
+  background: var(--panel-light); border: 1px solid var(--border);
+  border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+.heroLeft { display: flex; align-items: center; gap: 16px; }
+.tierIcon { font-size: 48px; line-height: 1; }
+.tierName { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.pointsDisplay { font-size: 36px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.pointsLabel { font-size: 16px; font-weight: 400; color: var(--text-muted); }
+.heroRight { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.rankBadge { text-align: right; }
+.rankNum { font-size: 28px; font-weight: 800; color: #fff; }
+.rankLabel { font-size: 12px; color: var(--text-muted); }
+.seasonBadge { padding: 4px 12px; border: 1px solid var(--border);
+  border-radius: 20px; font-size: 12px; color: var(--text-muted); }
+.progressCard { background: var(--panel-light); border: 1px solid var(--border);
+  border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+.progressHeader { display: flex; justify-content: space-between;
+  font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.progressBar { height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 6px; }
+.progressFill { height: 100%; border-radius: 3px; transition: width 0.5s; }
+.progressRemaining { font-size: 12px; color: var(--text-muted); text-align: right; }
+.tabs { display: flex; gap: 4px; margin-bottom: 16px;
+  background: var(--panel-light); padding: 3px; border-radius: 8px; }
+.tab { flex: 1; padding: 7px; background: none; border: none; border-radius: 5px;
+  color: var(--text-muted); font-size: 13px; cursor: pointer; font-family: var(--font); }
+.tab:hover { color: #fff; }
+.tab.tabActive { background: var(--panel); color: #fff; }
+.content { display: flex; flex-direction: column; gap: 12px; }
+.breakdownGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.breakdownCard { background: var(--panel-light); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px; text-align: center; }
+.breakdownIcon { font-size: 24px; margin-bottom: 6px; }
+.breakdownVal { font-size: 18px; font-weight: 700; color: #fff;
+  font-variant-numeric: tabular-nums; margin-bottom: 2px; }
+.breakdownLabel { font-size: 11px; color: var(--text-muted); text-transform: capitalize; }
+.tiersSection { display: flex; flex-direction: column; gap: 6px; }
+.sectionTitle { font-size: 13px; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.tierRow { display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  border: 1px solid var(--border); border-radius: 8px; }
+.tierRowActive { background: rgba(255,215,0,0.04); }
+.tierRowInfo { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.tierReq { font-size: 11px; color: var(--text-muted); }
+.currentBadge { font-size: 11px; color: var(--green);
+  border: 1px solid var(--green); border-radius: 3px; padding: 2px 8px; }
+.earnRow { display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  background: var(--panel-light); border: 1px solid var(--border); border-radius: 8px; }
+.earnIcon { font-size: 20px; flex-shrink: 0; }
+.earnAction { flex: 1; font-size: 13px; color: var(--text); }
+.earnPoints { font-size: 14px; font-weight: 700; color: var(--green); white-space: nowrap; }
+.earnNote { font-size: 12px; color: var(--text-muted); padding: 12px;
+  background: var(--panel-light); border-radius: 6px; line-height: 1.5; }
+.histRow { display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 10px 14px; background: var(--panel-light);
+  border: 1px solid var(--border); border-radius: 8px; }
+.histReason { font-size: 13px; font-weight: 500; color: #fff; margin-bottom: 2px; }
+.histTime { font-size: 11px; color: var(--text-muted); }
+.histAmount { text-align: right; }
+.histTotal { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.empty { padding: 40px; text-align: center; color: var(--text-muted); }
+.green { color: var(--green); font-weight: 600; font-size: 14px; }

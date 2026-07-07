@@ -1,0 +1,63 @@
+.wrap{display:flex;flex-direction:column;height:100%;overflow:hidden;background:#0a0e13}
+.loading{flex:1;display:flex;align-items:center;justify-content:center;color:#8a8f98;font-size:13px}
+.flipAlert{display:flex;align-items:center;gap:10px;padding:8px 16px;border-bottom:1px solid;flex-shrink:0;animation:slideIn .3s ease}
+@keyframes slideIn{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.modeBar{display:flex;align-items:center;gap:4px;padding:10px 16px;border-bottom:1px solid #1a2535;flex-shrink:0;overflow-x:auto}
+.modeBtn{display:flex;flex-direction:column;gap:1px;padding:6px 14px;background:none;border:1px solid #1a2535;border-radius:7px;cursor:pointer;font-family:inherit;transition:all .12s;text-align:left;flex-shrink:0}
+.modeBtn:hover{border-color:#2a3a50}
+.modeBtnOn{background:#141f2e;border-color:#2a3a50}
+.modeBtnLabel{font-size:12px;font-weight:700;color:#fff}
+.modeBtnSub{font-size:10px;color:#3a4550}
+.modeInfo{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:11px;color:#3a4550;flex-shrink:0}
+.liveDot{width:5px;height:5px;border-radius:50%;background:#3dd68c;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.alertCount{font-size:10px;font-weight:700;padding:2px 7px;background:rgba(240,63,69,0.12);color:#f03f45;border-radius:4px;border:1px solid rgba(240,63,69,0.2)}
+.tableWrap{flex:1;overflow:auto;display:flex;flex-direction:column}
+.tableHead{display:grid;grid-template-columns:150px 76px 140px 140px 100px 100px 80px 64px 58px 120px 40px;gap:6px;padding:6px 14px;font-size:9px;color:#3a4550;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #1a2535;flex-shrink:0;background:#0a0e13;position:sticky;top:0;z-index:2}
+.tableRow{display:grid;grid-template-columns:150px 76px 140px 140px 100px 100px 80px 64px 58px 120px 40px;gap:6px;padding:9px 14px;border-bottom:1px solid rgba(26,37,53,0.5);align-items:center;cursor:pointer;transition:background .1s}
+.tableRow:hover{background:rgba(255,255,255,0.025)}
+.tableRowSel{background:rgba(74,158,255,0.05) !important}
+.cohortName{display:flex;align-items:center;gap:8px}
+.cohortEmoji{font-size:16px;flex-shrink:0}
+.cohortNameText{font-size:12px;font-weight:700;color:#fff}
+.cohortRange{font-size:10px;color:#3a4550}
+.tableVal{font-size:12px;color:#8a8f98;font-variant-numeric:tabular-nums}
+.inPosCell{display:flex;flex-direction:column;gap:3px}
+.inPosBar{height:3px;background:#1a2535;border-radius:2px;overflow:hidden}
+.inPosLabel{font-size:10px;color:#5a6b7d}
+.lsCell{display:flex;flex-direction:column;gap:3px}
+.lsBar{display:flex;height:5px;border-radius:3px;overflow:hidden}
+.lsLabels{display:flex;justify-content:space-between;font-size:9px;font-weight:600}
+.moneyCell{display:flex;flex-direction:column;gap:3px;position:relative;cursor:default}
+.moneyBar{height:5px;background:#1a2535;border-radius:3px;overflow:hidden}
+.barTooltip{position:absolute;left:0;bottom:calc(100% + 8px);z-index:999;background:#0f1c2e;border:1px solid #2a3a50;border-radius:8px;padding:10px 12px;min-width:190px;pointer-events:none;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,0.6)}
+.btRow{display:flex;justify-content:space-between;gap:16px;font-size:11px;margin-bottom:3px}
+.btRow span:first-child{color:#4a5a6a}
+.btRow span:last-child{color:#e1e4e8;font-weight:500}
+.liqRiskCell{display:flex;flex-direction:column;gap:3px}
+.liqRiskBar{height:4px;background:#1a2535;border-radius:2px;overflow:hidden}
+.healthCell{display:flex;align-items:center;gap:3px}
+.biasBadge{font-size:9px;font-weight:700;padding:3px 7px;border-radius:4px;white-space:nowrap}
+.trendArrow{font-weight:900;text-align:center;font-size:14px}
+.drillDown{background:#0d1520;border:1px solid #2a3a50;border-radius:0 0 10px 10px;padding:16px;margin:-1px 0 4px;animation:expand .2s ease}
+@keyframes expand{from{opacity:0;transform:scaleY(0.8);transform-origin:top}to{opacity:1;transform:scaleY(1)}}
+.ddHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.ddEmoji{font-size:20px;margin-right:8px}
+.ddName{font-size:16px;font-weight:800;color:#fff;margin-right:8px}
+.ddRange{font-size:12px;color:#3a4550}
+.ddClose{background:none;border:1px solid #1a2535;color:#5a6b7d;padding:3px 8px;border-radius:5px;cursor:pointer;font-size:12px;font-family:inherit}
+.ddClose:hover{color:#fff}
+.ddGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.ddItem{background:#0a0e13;border-radius:6px;padding:8px 10px;border:1px solid #1a2535}
+.ddItemLabel{font-size:9px;color:#3a4550;text-transform:uppercase;letter-spacing:.3px;margin-bottom:3px}
+.ddItemVal{font-size:13px;font-weight:700}
+.ddSection{margin-bottom:10px}
+.ddSectionTitle{font-size:10px;color:#3a4550;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-weight:600}
+.ddLSBar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-bottom:5px}
+.ddLSSplit{display:flex;justify-content:space-between;font-size:11px;font-weight:600}
+.ddRiskBar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin-bottom:4px}
+.alertHistory{border-top:1px solid #1a2535;padding:10px 16px;flex-shrink:0}
+.alertHistoryTitle{font-size:10px;color:#3a4550;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;font-weight:600}
+.alertHistoryItem{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:12px;border-bottom:1px solid rgba(26,37,53,0.3)}
+.alertHistoryItem:last-child{border-bottom:none}
+.footer{display:flex;justify-content:space-between;padding:7px 16px;border-top:1px solid #1a2535;font-size:10px;color:#2a3540;flex-shrink:0;flex-wrap:wrap;gap:4px}

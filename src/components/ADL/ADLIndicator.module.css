@@ -1,0 +1,13 @@
+.adl {
+  display: flex; align-items: center; gap: 2px;
+  cursor: help;
+}
+.bar {
+  width: 5px; height: 12px; border-radius: 1px;
+  background: rgba(255,255,255,0.1);
+  transition: background 0.2s;
+}
+.barHigh { background: #f03f45; }
+.barMid  { background: #f5a623; }
+.barLow  { background: #3dd68c; }
+.loading { color: var(--text-dim); font-size: 11px; }

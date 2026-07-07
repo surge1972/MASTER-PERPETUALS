@@ -1,0 +1,66 @@
+.wrap{display:flex;flex-direction:column;height:100%;overflow:hidden;background:#0a0e13}
+.loading{flex:1;display:flex;align-items:center;justify-content:center;color:#8a8f98;font-size:13px}
+.platformBanner{display:flex;align-items:center;gap:14px;padding:12px 16px;background:rgba(61,214,140,0.06);border-bottom:1px solid rgba(61,214,140,0.15);flex-shrink:0}
+.platformBannerIcon{font-size:18px;flex-shrink:0}
+.platformBannerTitle{font-size:13px;font-weight:700;color:#fff;margin-bottom:2px}
+.platformBannerSub{font-size:11px;color:#3a4550}
+.platformBannerScore{font-size:28px;font-weight:900;margin-left:auto;flex-shrink:0}
+.tabs{display:flex;gap:2px;background:rgba(255,255,255,0.04);margin:10px 16px 0;border-radius:8px;padding:3px;flex-shrink:0}
+.tab{flex:1;padding:6px;background:none;border:none;border-radius:6px;color:#4a5a6a;font-size:12px;cursor:pointer;font-family:inherit;font-weight:500;transition:all .12s}
+.tab:hover{color:#fff}
+.tabOn{background:#141f2e;color:#fff}
+.overview{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.scoreRow{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.scoreLeft{display:flex;align-items:center;gap:16px}
+.ringWrap{position:relative;flex-shrink:0}
+.ringInner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringScore{font-size:28px;font-weight:900;line-height:1}
+.ringLabel{font-size:10px;color:#3a4550;text-transform:uppercase;letter-spacing:.5px}
+.scoreInfo{display:flex;flex-direction:column;gap:6px}
+.scoreLabelBig{font-size:18px;font-weight:800}
+.scoreInsight{font-size:12px;color:#5a6b7d;line-height:1.5;max-width:240px}
+.scoreRight{background:#0d1520;border:1px solid #1a2535;border-radius:10px;padding:14px 16px}
+.slippageTitle{font-size:11px;color:#3a4550;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;font-weight:600}
+.slippageCompare{display:flex;flex-direction:column;gap:8px}
+.scRow{display:flex;align-items:center;gap:10px}
+.scLabel{font-size:12px;color:#8a8f98;width:72px;flex-shrink:0;display:flex;align-items:center;gap:5px}
+.scBarWrap{flex:1;height:8px;background:#1a2535;border-radius:4px;overflow:hidden}
+.scBar{height:100%;border-radius:4px;transition:width .5s}
+.scVal{font-size:12px;font-weight:700;width:52px;text-align:right}
+.scImprovement{font-size:12px;color:#5a6b7d;margin-top:4px;padding-top:8px;border-top:1px solid #1a2535}
+.statsGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.statCard{background:#0d1520;border:1px solid #1a2535;border-radius:8px;padding:10px 12px}
+.statLbl{font-size:10px;color:#3a4550;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}
+.statVal{font-size:15px;font-weight:800}
+.ctaBanner{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(74,158,255,0.06);border:1px solid rgba(74,158,255,0.2);border-radius:10px}
+.ctaIcon{font-size:18px;flex-shrink:0}
+.ctaText{font-size:12px;color:#8a8f98;line-height:1.5;flex:1}
+.ctaBadge{font-size:12px;font-weight:800;color:#3dd68c;background:rgba(61,214,140,0.1);border:1px solid rgba(61,214,140,0.2);border-radius:6px;padding:4px 10px;white-space:nowrap;flex-shrink:0}
+.marketsTab{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.marketsHead{display:grid;grid-template-columns:80px 60px 90px 90px 90px 110px 60px;gap:8px;padding:5px 10px;font-size:9px;color:#3a4550;text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid #1a2535;flex-shrink:0}
+.marketRow{display:grid;grid-template-columns:80px 60px 90px 90px 90px 110px 60px;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(26,37,53,0.4);align-items:center;transition:background .1s}
+.marketRow:hover{background:rgba(255,255,255,0.02)}
+.platformRow{opacity:0.7}
+.marketName{font-size:13px;font-weight:800;color:#fff}
+.marketVal{font-size:12px;color:#8a8f98}
+.sectionTitle{font-size:11px;color:#3a4550;text-transform:uppercase;letter-spacing:.5px;padding:12px 10px 6px;border-top:1px solid #1a2535;margin-top:8px}
+.historyTab{flex:1;overflow:hidden;display:flex;flex-direction:column;padding:10px 16px;gap:8px}
+.historyControls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-shrink:0;flex-wrap:wrap}
+.historyFilters{display:flex;gap:4px}
+.filterBtn{padding:4px 12px;background:none;border:1px solid #1a2535;border-radius:5px;color:#4a5a6a;font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
+.filterBtn:hover{color:#fff}
+.filterBtnOn{background:#141f2e;color:#fff;border-color:#2a3a50}
+.historyStats{font-size:11px;color:#3a4550}
+.historyHead{display:grid;grid-template-columns:72px 56px 42px 78px 90px 90px 72px 72px 60px;gap:6px;padding:5px 8px;font-size:9px;color:#3a4550;text-transform:uppercase;letter-spacing:.3px;border-bottom:1px solid #1a2535;flex-shrink:0}
+.historyList{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.historyRow{display:grid;grid-template-columns:72px 56px 42px 78px 90px 90px 72px 72px 60px;gap:6px;padding:7px 8px;border-bottom:1px solid rgba(26,37,53,0.3);align-items:center;transition:background .1s}
+.historyRow:hover{background:rgba(255,255,255,0.02)}
+.privateRow{background:rgba(61,214,140,0.02)}
+.historyTime{font-size:10px;color:#3a4550}
+.historyMarket{font-size:12px;font-weight:700;color:#fff}
+.modePill{font-size:9px;font-weight:600;padding:2px 6px;border-radius:4px;border:1px solid;white-space:nowrap}
+.historyPrice{font-size:11px;color:#8a8f98}
+.historyVal{font-size:11px;color:#5a6b7d}
+.footer{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-top:1px solid #1a2535;flex-shrink:0;gap:8px;flex-wrap:wrap}
+.footerNote{font-size:10px;color:#2a3540}
+.footerPrivacy{font-size:10px;color:#3a4550}

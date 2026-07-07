@@ -1,0 +1,305 @@
+.panel {
+  display: flex; flex-direction: column;
+  height: 100%; overflow-y: auto;
+  padding: 8px 10px; gap: 7px;
+  background: var(--panel);
+  scrollbar-width: thin;
+  scrollbar-color: #1e2329 transparent;
+}
+
+/* Top row */
+.topRow { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }
+.topBtn {
+  padding: 6px 8px; background: transparent;
+  border: 1px solid var(--border); border-radius: 4px;
+  color: var(--text-muted); font-size: 13px; cursor: pointer;
+  font-family: var(--font); transition: all 0.15s; text-align: center;
+}
+.topBtn:hover { color: #fff; border-color: #2a3a50; }
+.topBtnBlue {
+  background: #1a3a5c; border-color: #2a5080;
+  color: #5aabff; font-weight: 600;
+}
+
+/* Type tabs */
+.typeTabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+.typeTab {
+  flex: 1; padding: 8px 4px; background: none; border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted); font-size: 13px; cursor: pointer;
+  font-family: var(--font); transition: all 0.15s; text-align: center;
+}
+.typeTab:hover { color: #fff; }
+.typeTab.typeActive { color: var(--green); border-bottom-color: var(--green); }
+
+/* Buy / Sell — both always colored */
+.buySell { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.buyBtn {
+  padding: 10px; border: 1px solid var(--green); border-radius: 4px;
+  font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font);
+  transition: all 0.15s;
+}
+.sellBtn {
+  padding: 10px; border: 1px solid var(--red); border-radius: 4px;
+  font-size: 13px; font-weight: 600; cursor: pointer; font-family: var(--font);
+  transition: all 0.15s;
+}
+.buyActive  { background: var(--green); color: #000; }
+.buyInactive{ background: rgba(61,214,140,0.08); color: var(--green); }
+.sellActive { background: var(--red);   color: #fff; }
+.sellInactive{ background: rgba(240,63,69,0.08); color: var(--red); }
+
+/* Available */
+.availRow {
+  display: flex; flex-direction: column; gap: 2px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--border);
+}
+.availLine { display: flex; justify-content: space-between; }
+.availLabel { font-size: 12px; color: var(--text-muted); }
+.availVal   { font-size: 12px; color: var(--text); }
+
+/* Input boxes */
+.inputBox {
+  display: flex; align-items: center;
+  background: #0d1117;
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 0 10px; gap: 6px; min-height: 38px;
+}
+.inputBox:focus-within { border-color: #2a3a50; }
+.inputLabel { font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+.input {
+  flex: 1; background: none; border: none; color: var(--text);
+  font-size: 14px; padding: 8px 0; outline: none;
+  font-family: var(--font); min-width: 0;
+}
+.input::placeholder { color: var(--text-dim); }
+.midBtn {
+  background: none; border: none; color: var(--text);
+  font-size: 13px; cursor: pointer; font-family: var(--font);
+  white-space: nowrap; display: flex; align-items: center; gap: 4px;
+  flex-shrink: 0;
+}
+.midLabel { color: var(--text-muted); font-size: 11px; }
+.sizeRight { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.sizeVal  { color: var(--text-muted); font-size: 13px; }
+.sizeUnit { color: var(--text-muted); font-size: 13px; cursor: pointer; }
+
+/* Slider */
+.sliderWrap { padding: 2px 0; cursor: pointer; user-select: none; }
+.sliderTrack {
+  height: 3px; background: #1e2d3d;
+  border-radius: 2px; position: relative; margin-bottom: 8px;
+}
+.sliderFill { height: 100%; background: var(--green); border-radius: 2px; }
+.sliderThumb {
+  width: 11px; height: 11px; background: var(--green);
+  border-radius: 50%; position: absolute;
+  top: 50%; transform: translate(-50%, -50%);
+}
+.sliderTick {
+  position: absolute; top: 50%; transform: translate(-50%, -50%);
+  width: 1px; height: 8px; background: #2a3a4a;
+}
+.sliderLabels {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--text-dim);
+}
+.sliderLabels span { cursor: pointer; }
+.sliderLabels span:hover { color: var(--green); }
+
+/* Checkboxes */
+.checkRow {
+  display: flex; align-items: center;
+  justify-content: space-between;
+}
+.check {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text-muted); cursor: pointer;
+}
+.check input { accent-color: var(--green); width: 14px; height: 14px; flex-shrink: 0; }
+.tifGroup { display: flex; gap: 4px; }
+.tifBtn {
+  padding: 4px 10px; background: transparent;
+  border: 1px solid var(--border); border-radius: 3px;
+  color: var(--text-muted); font-size: 12px; cursor: pointer;
+  font-family: var(--font);
+}
+.gtcWrap { position: relative; }
+.gtcBtn {
+  padding: 4px 10px; background: transparent;
+  border: 1px solid var(--border); border-radius: 3px;
+  color: var(--text-muted); font-size: 12px; cursor: pointer;
+  font-family: var(--font); display: flex; align-items: center; gap: 3px;
+}
+.gtcArrow { font-size: 10px; }
+.gtcMenu {
+  position: absolute; bottom: calc(100% + 4px); right: 0;
+  background: #141920; border: 1px solid var(--border);
+  border-radius: 4px; z-index: 100; min-width: 80px; overflow: hidden;
+}
+.gtcOpt {
+  padding: 6px 12px; font-size: 13px; color: var(--text-muted);
+  cursor: pointer;
+}
+.gtcOpt:hover { background: #1e2d3d; color: #fff; }
+
+/* Privacy toggle */
+.privacyRow {
+  display: flex; align-items: center; gap: 8px; padding: 2px 0;
+}
+.privacyIcon { font-size: 14px; }
+.privacyLabel { font-size: 13px; color: var(--text-muted); flex: 1; }
+.toggle {
+  width: 36px; height: 20px; background: #1e2d3d;
+  border: 1px solid var(--border); border-radius: 10px;
+  cursor: pointer; position: relative; transition: background 0.2s;
+  padding: 0; flex-shrink: 0;
+}
+.toggle.toggleOn { background: var(--green); border-color: var(--green); }
+.toggleThumb {
+  position: absolute; top: 2px; left: 2px;
+  width: 14px; height: 14px; background: #fff;
+  border-radius: 50%; transition: left 0.2s;
+}
+.toggle.toggleOn .toggleThumb { left: 18px; }
+
+.privateBanner {
+  background: rgba(61,214,140,0.08);
+  border: 1px solid rgba(61,214,140,0.25);
+  border-radius: 4px; padding: 6px 10px;
+  font-size: 11px; color: var(--green); text-align: center;
+}
+
+/* Connect / Place */
+.connectBtn {
+  width: 100%; padding: 11px;
+  background: transparent; border: 1px solid var(--green);
+  color: var(--green); border-radius: 4px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  font-family: var(--font); transition: background 0.15s;
+}
+.connectBtn:hover { background: var(--green-dim); }
+.actionBtn {
+  width: 100%; padding: 11px; border: none; border-radius: 4px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  font-family: var(--font); transition: opacity 0.15s;
+}
+.actionBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+.actionBuy  { background: var(--green); color: #000; }
+.actionSell { background: var(--red);   color: #fff; }
+
+/* Error */
+.errorBox {
+  padding: 6px 10px; background: var(--red-dim);
+  border: 1px solid var(--red); border-radius: 4px;
+  font-size: 12px; color: var(--red);
+}
+
+/* Details */
+.details {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 6px 0; border-top: 1px solid var(--border);
+}
+.detRow {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--text-muted);
+}
+.detRow span:last-child { color: var(--text); }
+
+/* Deposit */
+.depositBtn {
+  width: 100%; padding: 10px;
+  background: transparent; border: 1px solid var(--green);
+  color: var(--green); border-radius: 4px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  font-family: var(--font); transition: background 0.15s;
+}
+.depositBtn:hover { background: var(--green-dim); }
+
+/* Perps / Withdraw toggle */
+.dualRow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.dualBtn {
+  padding: 8px; background: transparent;
+  border: 1px solid var(--border); color: var(--text-muted);
+  border-radius: 4px; font-size: 12px; cursor: pointer;
+  font-family: var(--font); transition: all 0.2s; font-weight: 500;
+}
+.dualBtn:hover { border-color: var(--green); color: var(--green); }
+.dualBtn.dualActive {
+  border-color: var(--green); color: var(--green);
+  background: var(--green-dim); font-weight: 600;
+}
+
+/* Account Equity */
+.equity {
+  border-top: 1px solid var(--border);
+  padding-top: 10px; padding-bottom: 20px;
+}
+.equityTitle {
+  font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 8px;
+}
+.equityRow {
+  display: flex; justify-content: space-between;
+  font-size: 12px; color: var(--text-muted); padding: 3px 0;
+}
+.equityRow span:last-child { color: var(--text); }
+.equitySection > span:first-child { color: var(--text); font-weight: 500; }
+.equityDivider { height: 1px; background: var(--border); margin: 6px 0; }
+.green { color: var(--green) !important; }
+
+/* Pro dropdown */
+.proWrap { position: relative; flex: 1; }
+.proArrow { font-size: 10px; }
+.proMenu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  background: #141920;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  z-index: 200;
+  min-width: 140px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+.proOpt {
+  padding: 9px 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.proOpt:hover { background: #1e2d3d; color: #fff; }
+.proOpt.proOptActive { color: #fff; font-weight: 600; }
+
+/* TWAP fields */
+.twapFields {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 8px 0; border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.twapRow {
+  display: flex; justify-content: space-between;
+  align-items: center; font-size: 12px; color: var(--text-muted);
+}
+.twapInputs { display: flex; align-items: center; gap: 4px; color: var(--text-muted); }
+.twapInput {
+  width: 48px; background: #0d1117; border: 1px solid var(--border);
+  border-radius: 4px; color: var(--text); font-size: 12px;
+  padding: 4px 6px; outline: none; font-family: var(--font);
+}
+
+/* TP/SL fields */
+.tpslFields {
+  display: flex; flex-direction: column; gap: 6px;
+  margin-top: 2px; margin-bottom: 4px;
+}
+
+@media (max-width: 768px) {
+  .panel { padding: 12px; }
+  .buySell button { padding: 12px 6px; font-size: 14px; }
+  .equity { display: block; }
+}

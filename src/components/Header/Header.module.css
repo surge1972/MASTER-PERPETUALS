@@ -1,0 +1,111 @@
+.header {
+  display: flex; align-items: center;
+  padding: 0 20px; height: 48px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0; gap: 0; z-index: 100;
+  position: relative;
+}
+.logo { height: 38px; width: auto; margin-right: 32px; flex-shrink: 0; object-fit: contain; display: block; }
+.nav { display: flex; gap: 20px; flex: 1; align-items: center; overflow: hidden; }
+.item {
+  color: var(--text-muted); cursor: pointer; font-size: 13px;
+  text-decoration: none; white-space: nowrap; transition: color 0.15s;
+}
+.item:hover { color: #fff; }
+.active { color: #fff !important; font-weight: 500; }
+.right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.connectBtn {
+  padding: 7px 18px; background: transparent;
+  color: var(--green); border: 1px solid var(--green);
+  border-radius: 5px; font-weight: 600; cursor: pointer;
+  font-size: 14px; font-family: var(--font); transition: background 0.15s;
+}
+.connectBtn:hover { background: var(--green-dim); }
+.settingsBtn {
+  width: 32px; height: 32px; background: var(--panel-light);
+  border: 1px solid var(--border); border-radius: 5px;
+  color: var(--text-muted); cursor: pointer; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+}
+.settingsBtn:hover { color: #fff; }
+.wsDot {
+  width: 7px; height: 7px; border-radius: 50%;
+  flex-shrink: 0; transition: background 0.3s;
+}
+.wsDotOn  { background: #3dd68c; box-shadow: 0 0 4px #3dd68c; }
+.wsDotOff { background: #f03f45; }
+
+/* Hamburger — hidden on desktop */
+.menuBtn {
+  display: none;
+  width: 32px; height: 32px; background: var(--panel-light);
+  border: 1px solid var(--border); border-radius: 5px;
+  color: var(--text-muted); cursor: pointer; font-size: 18px;
+  align-items: center; justify-content: center;
+}
+.menuBtn:hover { color: #fff; }
+
+/* Mobile nav dropdown */
+.mobileNav {
+  display: none;
+  position: absolute; top: 48px; left: 0; right: 0;
+  background: var(--panel); border-bottom: 1px solid var(--border);
+  padding: 12px 20px; z-index: 200;
+  flex-direction: column; gap: 16px;
+}
+
+/* Tablet: tighter gaps */
+@media (max-width: 1200px) {
+  .nav { gap: 14px; }
+  .item { font-size: 12px; }
+  .logo { margin-right: 16px; height: 32px; }
+}
+
+/* Mobile: compact 44px header, hamburger nav */
+@media (max-width: 768px) {
+  .header {
+    height: 44px;
+    padding: 0 10px;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .logo { margin-right: 0; height: 24px; }
+  .nav { display: none; }
+  .right { gap: 6px; }
+  .connectBtn {
+    padding: 5px 10px;
+    font-size: 11px;
+    border-radius: 4px;
+  }
+  .settingsBtn { width: 28px; height: 28px; font-size: 13px; }
+  .wsDot { width: 6px; height: 6px; }
+  .menuBtn { display: flex; width: 28px; height: 28px; font-size: 16px; }
+  .mobileNav {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    max-height: calc(100dvh - 44px);
+    overflow-y: auto;
+  }
+  .mobileNav .item {
+    padding: 14px 20px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mobileNav .item:active {
+    background: rgba(255,255,255,0.04);
+  }
+}
+
+@media (max-width: 480px) {
+  .connectBtn span:not(.walletDot) {
+    display: inline-block;
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

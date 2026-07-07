@@ -1,0 +1,205 @@
+/* Markets modal */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 1000;
+  display: flex; align-items: flex-start;
+  justify-content: center; padding-top: 80px;
+}
+.modal {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  width: 480px; max-height: 70vh;
+  overflow-y: auto;
+}
+.settingsModal {
+  position: fixed; right: 0; top: 57px;
+  width: 320px; height: calc(100vh - 57px);
+  border-radius: 0; border-right: none;
+  overflow: hidden; display: flex; flex-direction: column;
+}
+.header {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600; font-size: 15px; color: #fff;
+  flex-shrink: 0;
+}
+.header button {
+  background: none; border: none;
+  color: var(--text-muted); font-size: 18px;
+  cursor: pointer; transition: color 0.15s;
+}
+.header button:hover { color: #fff; }
+.search {
+  width: 100%; padding: 10px 20px;
+  background: var(--panel-light); border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text); font-size: 14px;
+  font-family: var(--font); outline: none;
+}
+.list { padding: 4px 0; }
+.row {
+  display: flex; justify-content: space-between;
+  padding: 10px 20px; cursor: pointer; font-size: 14px;
+}
+.row:hover { background: var(--panel-light); }
+.name { color: #fff; font-weight: 500; }
+.price { color: var(--text); }
+
+/* Markets modal — search/sort/grid */
+.searchWrap {
+  padding: 0; border-bottom: 1px solid var(--border);
+}
+.sortRow {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px; border-bottom: 1px solid var(--border);
+}
+.sortBtn {
+  padding: 3px 10px; background: none; border: 1px solid var(--border);
+  border-radius: 4px; color: var(--text-muted); font-size: 12px;
+  cursor: pointer; font-family: var(--font);
+}
+.sortBtn:hover { color: #fff; }
+.sortActive { color: #fff; border-color: var(--blue); background: rgba(74,158,255,0.1); }
+.marketHeader {
+  display: grid; grid-template-columns: 2fr 1fr 0.8fr 1fr 1fr;
+  padding: 6px 16px; font-size: 11px; color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.marketRow {
+  display: grid; grid-template-columns: 2fr 1fr 0.8fr 1fr 1fr;
+  padding: 10px 16px; cursor: pointer; align-items: center;
+  border-bottom: 1px solid rgba(30,35,41,0.5);
+  transition: background 0.1s;
+}
+.marketRow:hover { background: rgba(255,255,255,0.04); }
+.marketName { display: flex; align-items: center; gap: 10px; }
+.marketIcon {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; flex-shrink: 0;
+}
+.pairName { font-size: 14px; font-weight: 600; color: #fff; }
+.pairType { font-size: 11px; color: var(--text-muted); }
+.marketPrice { font-size: 14px; font-weight: 500; color: #fff; font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-muted); font-size: 13px; }
+.green { color: var(--green); }
+.red   { color: var(--red); }
+
+/* ── Settings Panel ─────────────────────────────────── */
+.settingsBody {
+  flex: 1; overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.settingsSection {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.sectionTitle {
+  font-size: 11px; font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.settingRow {
+  display: flex; justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 14px; color: var(--text);
+  cursor: pointer;
+}
+.settingRow:hover { color: #fff; }
+.settingRow input[type="checkbox"] {
+  accent-color: var(--blue);
+  width: 16px; height: 16px;
+  cursor: pointer;
+}
+
+/* Current language card */
+.currentLang {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  background: rgba(61,214,140,0.06);
+  border: 1px solid rgba(61,214,140,0.2);
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.currentLangFlag { font-size: 22px; flex-shrink: 0; }
+.currentLangText { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.currentLangName { font-size: 13px; font-weight: 600; color: #fff; }
+.currentLangNative { font-size: 11px; color: var(--text-muted); }
+
+/* Language search */
+.langSearch {
+  display: flex; align-items: center; gap: 8px;
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+.langSearchInput {
+  flex: 1; background: none; border: none;
+  color: var(--text); font-size: 13px;
+  outline: none; font-family: var(--font);
+}
+.langSearchInput::placeholder { color: var(--text-dim); }
+.langSearchClear {
+  background: none; border: none;
+  color: var(--text-muted); cursor: pointer;
+  font-size: 12px; padding: 0;
+  transition: color 0.15s;
+}
+.langSearchClear:hover { color: #fff; }
+
+/* Language list */
+.langList {
+  display: flex; flex-direction: column; gap: 1px;
+  max-height: 340px; overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  margin: 0 -8px;
+}
+.langRow {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 12px;
+  background: none; border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: 100%; text-align: left;
+  font-family: var(--font);
+}
+.langRow:hover { background: rgba(255,255,255,0.05); }
+.langRow.langActive { background: rgba(61,214,140,0.08); }
+.langFlag { font-size: 20px; flex-shrink: 0; width: 28px; text-align: center; }
+.langText { flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.langName { font-size: 13px; color: #fff; font-weight: 500; }
+.langNative { font-size: 11px; color: var(--text-muted); }
+.langCheck {
+  color: var(--green); font-size: 15px;
+  font-weight: 700; flex-shrink: 0;
+}
+.langEmpty {
+  padding: 16px; text-align: center;
+  font-size: 13px; color: var(--text-muted);
+}
+
+/* Theme toggle button */
+.themeToggle {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 12px;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 13px; cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.15s;
+}
+.themeToggle:hover { border-color: var(--blue); }
+.themeIcon { font-size: 15px; }

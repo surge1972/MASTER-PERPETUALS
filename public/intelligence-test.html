@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Surge Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0e13;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+.app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.hdr-bar{padding:14px 20px 10px;border-bottom:1px solid #1a2535;flex-shrink:0}
+.hdr-bar h1{color:#3dd68c;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.tabs{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,0.04);border-radius:7px;padding:3px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:6px 14px;background:none;border:none;border-radius:5px;color:#4a5a6a;cursor:pointer;font-size:12px;font-family:inherit;font-weight:500;white-space:nowrap;transition:all .12s}
+.tab:hover{color:#8a8f98}
+.tab.on{background:#141f2e;color:#fff}
+.st{padding:6px 12px;margin:8px 20px;border-radius:6px;font-size:11px;flex-shrink:0}
+.ok{background:rgba(61,214,140,0.1);color:#3dd68c;border:1px solid rgba(61,214,140,0.2)}
+.err{background:rgba(240,63,69,0.1);color:#f03f45;border:1px solid rgba(240,63,69,0.2)}
+.ct{flex:1;overflow:auto;padding:12px 20px 20px}
+.grid{display:grid;grid-template-columns:86px repeat(8,1fr);gap:3px}
+.gh{font-size:10px;color:#4a5a6a;text-align:center;font-weight:600;padding:4px}
+.rl{font-size:12px;font-weight:800;padding:4px 4px;display:flex;flex-direction:column;gap:1px;overflow:visible}
+.rl small{font-size:9px;color:#3a4550;font-weight:400}
+.cl{height:56px;border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;transition:transform .1s,filter .1s;position:relative}
+.cl:hover{transform:scale(1.06);filter:brightness(1.25);z-index:10}
+.tt{position:fixed;background:#0f1c2e;border:1px solid #2a3a50;border-radius:10px;padding:12px 14px;width:240px;z-index:99999;pointer-events:none;box-shadow:0 8px 32px rgba(0,0,0,0.8);display:none;white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;padding:8px;font-size:9px;color:#3a4550;border-bottom:1px solid #1a2535;text-transform:uppercase;letter-spacing:.4px}
+.tbl td{padding:8px;font-size:12px;color:#8a8f98;border-bottom:1px solid rgba(26,37,53,0.5)}
+.tbl tr:hover{background:rgba(255,255,255,0.02)}
+.badge{display:inline-block;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700}
+.dh{background:#0d1520;border:1px solid #1a2535;border-radius:10px;padding:18px;margin-bottom:16px;display:grid;grid-template-columns:180px 1fr;gap:20px}
+.ds{font-size:44px;font-weight:900;line-height:1}
+.bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:6px 0}
+.sm{display:flex;gap:0;padding:0 0 14px;border-bottom:1px solid #1a2535;margin-bottom:14px;overflow-x:auto}
+.ss{display:flex;flex-direction:column;gap:2px;padding:0 16px;border-right:1px solid #1a2535}
+.ss:first-child{padding-left:0}.ss:last-child{border-right:none}
+.sv{font-size:16px;font-weight:800;white-space:nowrap}
+.sl{font-size:9px;color:#3a4550;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.ctrls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.fb{display:flex;gap:4px}
+.fbtn{padding:4px 12px;background:none;border:1px solid #1a2535;border-radius:5px;color:#4a5a6a;font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
+.fbtn:hover{color:#fff}
+.fbtn.on{background:#141f2e;color:#fff;border-color:#2a3a50}
+.pr{display:grid;grid-template-columns:28px 100px 64px 78px 90px 120px 60px 40px 68px 90px;gap:6px;padding:8px 0;border-bottom:1px solid rgba(26,37,53,0.4);align-items:center;cursor:pointer;position:relative;overflow:hidden;font-size:11px}
+.pr:hover{background:rgba(255,255,255,0.025)}
+.pr.sel{background:rgba(74,158,255,0.06)}
+.ph{font-size:9px;color:#3a4550;text-transform:uppercase;cursor:default}
+.ph:hover{background:none}
+.pb{position:absolute;left:0;top:0;bottom:0;pointer-events:none}
+.det{background:#0d1520;border:1px solid #1a2535;border-radius:10px;padding:14px;margin-top:14px}
+.dg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.di label{font-size:9px;color:#3a4550;text-transform:uppercase;display:block;margin-bottom:2px}
+.di span{font-size:13px;font-weight:700}
+.hc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.hcd{background:#0d1520;border:1px solid #1a2535;border-radius:8px;padding:10px 12px}
+.hv{font-size:20px;font-weight:800;margin-bottom:3px}
+.hl{font-size:9px;color:#3a4550;text-transform:uppercase}
+.sc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.scp{background:#0a0e13;border:1px solid #1a2535;border-radius:7px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.ac{background:#0d1520;border:1px solid #1a2535;border-radius:10px;padding:14px;margin-bottom:8px}
+.ac:hover{border-color:#2a3a50}
+.cbtn{padding:10px;width:100%;background:rgba(74,158,255,0.06);border:1px dashed rgba(74,158,255,0.3);border-radius:9px;color:#4a9eff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.cbtn:hover{background:rgba(74,158,255,0.1)}
+.ft{padding:8px 20px;border-top:1px solid #1a2535;flex-shrink:0;display:flex;justify-content:space-between;font-size:10px;color:#3a4550}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="hdr-bar">
+  <h1>Surge Intelligence</h1>
+  <div class="tabs" id="tabBar"></div>
+</div>
+<div id="status" class="st ok">Ready</div>
+<div class="ct" id="content"></div>
+<div class="ft"><span id="ftl">Hover cells for details</span><span id="ftr"></span></div>
+</div>
+<script>
+const T=[['heatmap','Market Heatmap'],['health','My Health'],['cohorts','Cohort Intel'],['divergence','Smart Money Signal'],['largest','Largest Positions'],['alerts','SM Alerts'],['scenario','Scenario'],['fillquality','Fill Quality']];
+let cur='heatmap',selP=null,sf='all',sb='openValue',sd='desc',aD={alerts:[],history:[]};
+const M=['BTC-PERP','ETH-PERP','SOL-PERP','BNB-PERP','XRP-PERP','DOGE-PERP','AVAX-PERP','LINK-PERP'],W=['1h','4h','8h','1d','3d','1w','2w','1M'];
+const OI={'BTC-PERP':'$2.09B','ETH-PERP':'$932M','SOL-PERP':'$326M','BNB-PERP':'$258M','XRP-PERP':'$218M','DOGE-PERP':'$138M','AVAX-PERP':'$97M','LINK-PERP':'$74M'};
+const OV={'BTC-PERP':2090,'ETH-PERP':932,'SOL-PERP':326,'BNB-PERP':258,'XRP-PERP':218,'DOGE-PERP':138,'AVAX-PERP':97,'LINK-PERP':74};
+document.getElementById('tabBar').innerHTML=T.map(([k,l])=>`<button class="tab${k===cur?' on':''}" onclick="sw('${k}',this)">${l}</button>`).join('');
+function sw(t,el){cur=t;selP=null;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));if(el)el.classList.add('on');ld()}
+function fm(v){if(!v&&v!==0)return'\u2014';if(v>=1000)return'$'+(v/1000).toFixed(2)+'B';if(v>=1)return'$'+v.toFixed(2)+'M';return'$'+v.toFixed(3)+'M'}
+function fp(v){return(v>0?'+':'')+v.toFixed(2)+'%'}
+function cb(b,s){s=Math.max(.05,Math.min(1,s));return b?`rgb(${Math.round(5+s*15)},${Math.round(40+s*175)},${Math.round(15+s*40)})`:`rgb(${Math.round(60+s*165)},${Math.round(5+s*15)},${Math.round(5+s*15)})`}
+
+// Tooltip
+let ttEl=null;
+document.addEventListener('mousemove',e=>{if(ttEl){const r=260;ttEl.style.top=e.clientY+'px';ttEl.style.left=(e.clientX+r>window.innerWidth?e.clientX-250:e.clientX+14)+'px'}});
+
+const MY_POS={'BTC':{side:'long',lev:10},'ETH':{side:'short',lev:5},'SOL':{side:'long',lev:20},'AVAX':{side:'long',lev:3}};
+function rHM(d){const mx=Math.max(...M.map(m=>OV[m]||50));let h='<div class="grid"><div class="gh"></div>';
+W.forEach(w=>h+=`<div class="gh">${w}</div>`);
+M.forEach(m=>{const rt=(OV[m]||50)/mx;const mk0=m.replace('-PERP','');const hasPos=!!MY_POS[mk0];const ht=Math.round(44+rt*20+(hasPos?14:0));const cs=W.map(w=>d[m]?.[w]).filter(Boolean),bl=cs.filter(c=>c.bullish).length,ob=bl>cs.length/2;
+const mk=m.replace('-PERP',''),mp=MY_POS[mk],mpBadge=mp?`<div style="font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;border:1px solid ${mp.side==='long'?'rgba(61,214,140,0.4)':'rgba(240,63,69,0.4)'};color:${mp.side==='long'?'#3dd68c':'#f03f45'};background:${mp.side==='long'?'rgba(61,214,140,0.15)':'rgba(240,63,69,0.15)'};margin-top:2px;display:inline-block;letter-spacing:0.3px">${mp.side==='long'?'\u25B2':'\u25BC'} ${mp.lev}\u00D7 YOU</div>`:'';
+h+=`<div class="rl" style="height:${ht}px">${mk}<small>${OI[m]} <span style="color:${ob?'#3dd68c':'#f03f45'}">${ob?'\u25B2':'\u25BC'}${bl}/${W.length}</span></small>${mpBadge}</div>`;
+W.forEach(w=>{const c=d[m]?.[w];if(!c){h+=`<div class="cl" style="height:${ht}px;background:rgba(255,255,255,0.02)">\u2014</div>`;return}
+h+=`<div class="cl" style="height:${ht}px;background:${cb(c.bullish,c.strength)}" onmouseenter="stt(this,event,'${m.replace('-PERP','')}','${w}',${c.bullish},${(c.pnl||0).toFixed(2)},${Math.round((c.strength||.5)*100)},${c.positions||0},${(c.volume||0).toFixed(1)},${(c.liqDist||0).toFixed(1)},${(c.longPct||50).toFixed(0)},${(c.shortPct||50).toFixed(0)})" onmouseleave="htt()"><span style="font-size:11px;font-weight:700;color:#fff">${fp(c.pnl||0)}</span><span style="font-size:8px;font-weight:600;color:rgba(255,255,255,0.5)">${c.bullish?'\u25B2':'\u25BC'} ${(c.longPct||50).toFixed(0)}% L</span></div>`})});
+h+='</div>';return h}
+
+function stt(el,ev,mk,w,bull,pnl,conv,pos,vol,liq,lp,sp){
+if(!ttEl){ttEl=document.createElement('div');ttEl.className='tt';document.body.appendChild(ttEl)}
+ttEl.style.display='block';
+const c=bull?'#3dd68c':'#f03f45';
+ttEl.innerHTML=`<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:800">${mk} / ${w}</span><span style="color:${c};font-size:12px;font-weight:700">${pnl>0?'+':''}${pnl}%</span></div><div style="height:1px;background:#1a2535;margin:6px 0"></div><div style="font-size:11px;display:flex;flex-direction:column;gap:3px"><div style="display:flex;justify-content:space-between"><span style="color:#4a5a6a">Sentiment</span><span style="color:${c};font-weight:700">${bull?'\u25B2 Bullish':'\u25BC Bearish'}</span></div><div style="display:flex;justify-content:space-between"><span style="color:#4a5a6a">Conviction</span><span style="color:#e1e4e8">${conv}%</span></div><div style="display:flex;justify-content:space-between"><span style="color:#4a5a6a">Positions</span><span style="color:#e1e4e8">${Number(pos).toLocaleString()}</span></div><div style="display:flex;justify-content:space-between"><span style="color:#4a5a6a">Volume</span><span style="color:#e1e4e8">${fm(parseFloat(vol))}</span></div><div style="display:flex;justify-content:space-between"><span style="color:#4a5a6a">Liq dist</span><span style="color:${parseFloat(liq)<5?'#f03f45':'#3dd68c'}">${liq}%</span></div></div><div style="height:1px;background:#1a2535;margin:6px 0"></div><div class="bar"><div style="width:${lp}%;background:#3dd68c"></div><div style="width:${sp}%;background:#f03f45"></div></div><div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700"><span style="color:#3dd68c">\u25B2 ${lp}% L</span><span style="color:#f03f45">\u25BC ${sp}% S</span></div>`;
+ttEl.style.top=ev.clientY+'px';ttEl.style.left=(ev.clientX+260>window.innerWidth?ev.clientX-250:ev.clientX+14)+'px'}
+function htt(){if(ttEl)ttEl.style.display='none'}
+
+function rHL(){const P=[{name:'BTC',side:'long',lev:10,entry:67200,mark:68400,health:82,liqDist:14.2,pnl:600},{name:'ETH',side:'short',lev:5,entry:2180,mark:2145,health:54,liqDist:6.8,pnl:-70},{name:'SOL',side:'long',lev:20,entry:128,mark:133,health:38,liqDist:3.9,pnl:75},{name:'AVAX',side:'long',lev:3,entry:35.2,mark:34.8,health:91,liqDist:24.1,pnl:-12}];
+const tp=P.reduce((s,p)=>s+p.pnl,0),ar=P.filter(p=>p.health<40).length,ah=Math.round(P.reduce((s,p)=>s+p.health,0)/P.length);
+const hc=h=>h>65?'#3dd68c':h>35?'#f5a623':'#f03f45',hn=h=>h>65?'Safe':h>35?'Watch':'Danger';
+let h='<div class="hc">';[{l:'Open',v:P.length,c:'#fff'},{l:'At risk',v:ar,c:ar>0?'#f03f45':'#3dd68c'},{l:'PnL',v:(tp>0?'+':'')+'$'+Math.abs(tp),c:tp>0?'#3dd68c':'#f03f45'},{l:'Avg health',v:ah+'%',c:hc(ah)}].forEach(s=>{h+=`<div class="hcd"><div class="hv" style="color:${s.c}">${s.v}</div><div class="hl">${s.l}</div></div>`});h+='</div>';
+h+='<table class="tbl"><tr><th>Asset</th><th>Side</th><th>Entry</th><th>Mark</th><th>PnL</th><th>Health</th><th>Liq Dist</th></tr>';
+P.forEach(p=>{h+=`<tr><td style="color:#fff;font-weight:700">${p.name}</td><td style="color:${p.side==='long'?'#3dd68c':'#f03f45'};font-weight:700">${p.side.toUpperCase()} ${p.lev}\u00D7</td><td>$${p.entry.toLocaleString()}</td><td>$${p.mark.toLocaleString()}</td><td style="color:${p.pnl>0?'#3dd68c':'#f03f45'};font-weight:700">${p.pnl>0?'+':''}$${Math.abs(p.pnl)}</td><td style="color:${hc(p.health)};font-weight:700">${p.health}% ${hn(p.health)}</td><td style="color:${hc(p.health)}">${p.liqDist.toFixed(1)}%</td></tr>`});
+return h+'</table>'}
+
+function rCO(d){const rows=d.byEquity||d||[];if(!rows.length)return'<div style="text-align:center;padding:40px;color:#3a4550">No cohort data</div>';
+let h='<table class="tbl"><tr><th>Cohort</th><th>Wallets</th><th>In Pos</th><th>L/S</th><th>In Money</th><th>Underwater</th><th>Liq Risk</th><th>Health</th><th>Lev</th><th>Bias</th><th>Trend</th></tr>';
+rows.forEach(r=>{const t=(r.longSize||1)+(r.shortSize||0),lp=t>0?(r.longSize/t*100).toFixed(0):50;
+const bc=r.biasStyle?.color||'#8a8f98',hc=r.healthColor||'#8a8f98',lrc=r.liqRisk?.color||'#3dd68c';
+const circ=2*Math.PI*11,off=circ*(1-(r.health||0)/100);
+h+=`<tr style="cursor:pointer"><td style="color:#fff;font-weight:700">${r.emoji||''} ${r.name}<br><small style="color:#3a4550;font-weight:400">${r.range||''}</small></td><td>${Number(r.wallets||0).toLocaleString()}</td><td>${Number(r.inPositions||0).toLocaleString()} (${(r.inPositionsPct||0).toFixed(1)}%)</td><td><span style="color:#3dd68c">${lp}%</span>/<span style="color:#f03f45">${100-lp}%</span></td><td style="color:#3dd68c;font-weight:600">${fm(r.inMoney||0)}</td><td style="color:#f03f45;font-weight:600">${fm(r.underwater||0)}</td><td style="color:${lrc};font-weight:700">${r.liqRisk?.label||'Low'}<br><small style="font-weight:400">${fm(r.nearLiq||0)}</small></td><td><svg width="30" height="30"><circle cx="15" cy="15" r="11" fill="none" stroke="#1a2535" stroke-width="3"/><circle cx="15" cy="15" r="11" fill="none" stroke="${hc}" stroke-width="3" stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round" transform="rotate(-90 15 15)"/></svg><span style="color:${hc};font-size:10px;font-weight:700">${r.health||0}%</span></td><td style="color:${(r.leverage||0)>4?'#f03f45':(r.leverage||0)>2.5?'#f5a623':'#3dd68c'}">${(r.leverage||2.5).toFixed(1)}\u00D7</td><td><span class="badge" style="background:${r.biasStyle?.bg||'rgba(138,143,152,0.1)'};color:${bc};border:1px solid ${bc}44">${r.bias}</span></td><td style="color:${r.trend?.direction==='bearish'?'#f03f45':r.trend?.direction==='bullish'?'#3dd68c':'#5a6b7d'};font-size:16px;font-weight:900">${r.trend?.arrow||'\u2192'}</td></tr>`});
+return h+'</table>'}
+
+function sC(s){return s<-1?'#f03f45':s<-0.3?'#f5a623':s>1?'#3dd68c':s>0.3?'#86efac':'#c8d8c8'}
+function fS(s){return(s>0?'+':'')+s.toFixed(2)}
+function rDV(d){const sigs=d.signals||[];if(!sigs.length)return'<div style="text-align:center;padding:40px;color:#3a4550">No signals</div>';const b=sigs.find(s=>s.market==='BTC-PERP')||sigs[0];
+const bC=sigs.filter(s=>(s.divergenceScore||0)<-0.5).length,avg=Math.round(sigs.reduce((a,s)=>a+(s.divergenceScore||0),0)/sigs.length*100)/100;
+let h=`<div style="background:#060c0f;font-family:'Courier New',monospace;padding:0">`;
+h+=`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 14px;background:#070e07;border-bottom:1px solid #1a2e1a"><span style="font-size:9px;color:#3a5a3a;letter-spacing:2px">SURGE \u00B7 SMART MONEY DIVERGENCE \u00B7 SMD-001</span><span style="font-size:9px;padding:2px 7px;border:1px solid #1a5a3a;color:#3dd68c">\u25CF LIVE</span></div>`;
+h+=`<div style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid #1a2e1a">`;
+[{l:'AVG DIVERGENCE',v:fS(avg),c:sC(avg)},{l:'BEARISH MARKETS',v:bC+'/'+sigs.length,c:'#f03f45'},{l:'MASTER SIGNAL',v:avg<0?'SHORT':'LONG',c:avg<0?'#f03f45':'#3dd68c'},{l:'SIGNAL STRENGTH',v:Math.abs(avg)>1?'HIGH':'MODERATE',c:Math.abs(avg)>1?'#f03f45':'#f5a623'}].forEach((s,i)=>{h+=`<div style="padding:9px 14px;border-right:${i<3?'1px solid #1a2e1a':'none'}"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px;margin-bottom:2px">${s.l}</div><div style="font-size:18px;font-weight:bold;color:${s.c};font-variant-numeric:tabular-nums">${s.v}</div></div>`});
+h+=`</div>`;
+// Hero + table
+h+=`<div style="display:grid;grid-template-columns:1fr 260px;min-height:300px"><div style="border-right:1px solid #1a2e1a;overflow:auto">`;
+h+=`<div style="padding:6px 14px;background:#070e07;border-bottom:1px solid #1a2e1a"><span style="font-size:9px;color:#3dd68c;letter-spacing:2px">MARKET DIVERGENCE REGISTER</span></div>`;
+h+=`<table style="width:100%;border-collapse:collapse;font-family:'Courier New',monospace"><thead><tr style="background:#070e07">`;
+['MARKET','SCORE','MASTERS','NOVICE','SIGNAL','TREND'].forEach(x=>{h+=`<th style="padding:5px 10px;text-align:${x==='MARKET'?'left':'right'};font-size:9px;color:#3a5a3a;letter-spacing:1px;border-bottom:1px solid #1a2e1a;font-weight:normal">${x}</th>`});
+h+=`</tr></thead><tbody>`;
+sigs.forEach((s,i)=>{const sc=sC(s.divergenceScore||0),ml=s.masterLongPct||50,nl=s.noviceLongPct||50,ms=100-ml,ns=100-nl,dt=nl-ml;
+h+=`<tr style="border-bottom:1px solid #0d180d;border-left:3px solid ${i===0?'#3dd68c':'#1a2e1a'};cursor:pointer"><td style="padding:7px 10px"><div style="font-size:13px;font-weight:bold;color:#fff;letter-spacing:1px">${s.market?.replace('-PERP','')}</div><div style="font-size:9px;color:#3a5a3a">PERP</div></td><td style="padding:7px 10px;text-align:right"><div style="font-size:18px;font-weight:bold;color:${sc};font-variant-numeric:tabular-nums">${fS(s.divergenceScore||0)}</div></td><td style="padding:7px 10px;text-align:right"><span style="font-size:11px;color:#3dd68c;font-weight:bold">${ml.toFixed(0)}%L</span> / <span style="font-size:11px;color:#f03f45;font-weight:bold">${ms.toFixed(0)}%S</span><div style="display:flex;height:4px;width:80px;margin-left:auto;margin-top:3px"><div style="width:${ml}%;background:#3dd68c"></div><div style="width:${ms}%;background:#f03f45"></div></div></td><td style="padding:7px 10px;text-align:right"><span style="font-size:11px;color:#3dd68c;font-weight:bold">${nl.toFixed(0)}%L</span> / <span style="font-size:11px;color:#f03f45;font-weight:bold">${ns.toFixed(0)}%S</span><div style="display:flex;height:4px;width:80px;margin-left:auto;margin-top:3px"><div style="width:${nl}%;background:#3dd68c"></div><div style="width:${ns}%;background:#f03f45"></div></div></td><td style="padding:7px 10px;text-align:right"><span style="font-size:9px;font-weight:bold;padding:2px 6px;border:1px solid ${sc}44;color:${sc};background:${sc}12">${(s.signal||'').toUpperCase()}</span></td><td style="padding:7px 10px;text-align:right;font-size:11px;color:${s.trend==='widening'?'#f03f45':'#3dd68c'}">${s.trend==='widening'?'\u2197 WIDEN':'\u2198 NARROW'}</td></tr>`});
+h+=`</tbody></table></div>`;
+// Right panel
+h+=`<div style="overflow:auto;padding:16px 14px"><div style="font-size:9px;color:#3a5a3a;letter-spacing:2px;margin-bottom:4px;text-align:center">DIVERGENCE SCORE</div><div style="font-size:52px;font-weight:bold;color:${sC(b.divergenceScore||0)};font-variant-numeric:tabular-nums;line-height:1;text-align:center;letter-spacing:-2px">${fS(b.divergenceScore||0)}</div><div style="font-size:11px;color:${sC(b.divergenceScore||0)};letter-spacing:2px;margin-top:6px;text-align:center">${(b.signal||'').toUpperCase()} SIGNAL</div>`;
+[{l:'MASTERS (>80% WR)',lp:b.masterLongPct||50},{l:'NOVICE (<20% WR)',lp:b.noviceLongPct||50}].forEach(g=>{const sp=100-(g.lp||50);h+=`<div style="margin-top:12px"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1px;margin-bottom:5px">${g.l}</div><div style="display:flex;height:8px;margin-bottom:4px"><div style="width:${g.lp}%;background:#3dd68c;border-radius:3px 0 0 3px"></div><div style="width:${sp}%;background:#f03f45;border-radius:0 3px 3px 0"></div></div><div style="display:flex;justify-content:space-between;font-size:10px;font-weight:bold"><span style="color:#3dd68c">\u25B2 ${g.lp.toFixed(0)}%</span><span style="color:#f03f45">\u25BC ${sp.toFixed(0)}%</span></div></div>`});
+h+=`<div style="margin-top:12px;padding:8px 10px;background:#070e07;border:1px solid #1a2e1a;font-size:10px;color:#8a9a8a;line-height:1.6;border-left:2px solid ${sC(b.divergenceScore||0)}">${(b.divergenceScore||0)<-1?'Masters are net SHORT. Strong bearish conviction from skilled traders.':'Signal is moderate. Watch for divergence widening.'}</div>`;
+h+=`</div></div>`;
+h+=`<div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #3dd68c">`;
+[{l:'BEARISH',v:bC+'/'+sigs.length,c:'#f03f45'},{l:'AVG SCORE',v:fS(avg),c:sC(avg)},{l:'MASTER BIAS',v:avg<0?'SHORT':'LONG',c:avg<0?'#f03f45':'#3dd68c'},{l:'STRENGTH',v:Math.abs(avg)>1?'HIGH':'MOD',c:Math.abs(avg)>1?'#f03f45':'#f5a623'}].forEach((s,i)=>{h+=`<div style="padding:7px 14px;border-right:${i<3?'1px solid #1a2e1a':'none'};display:flex;align-items:baseline;gap:8px"><span style="font-size:9px;color:#3a5a3a;letter-spacing:1px">${s.l}</span><span style="font-size:12px;font-weight:bold;color:${s.c};font-variant-numeric:tabular-nums">${s.v}</span></div>`});
+h+=`</div></div>`;return h}
+
+let _lp=null;
+function rLP(d){const{positions:ps,summary:s}=d;if(!ps?.length)return'<div style="text-align:center;padding:40px;color:#3a4550">No positions</div>';
+let fl=ps.filter(p=>sf==='all'||p.side===sf);fl.sort((a,b)=>{const av=a[sb]||0,bv=b[sb]||0;return sd==='desc'?bv-av:av-bv});
+const mx=Math.max(...fl.map(p=>p.openValue||0),1),tPnl=ps.reduce((a,p)=>a+(p.upnl||0),0);
+let h=`<div style="background:#060c0f;font-family:'Courier New',monospace;padding:0">`;
+h+=`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 14px;background:#070e07;border-bottom:1px solid #1a2e1a"><span style="font-size:9px;color:#3a5a3a;letter-spacing:2px">SURGE \u00B7 LARGEST POSITIONS \u00B7 LPT-001</span><span style="font-size:9px;padding:2px 7px;border:1px solid #1a5a3a;color:#3dd68c">\u25CF LIVE</span></div>`;
+h+=`<div style="display:grid;grid-template-columns:repeat(5,1fr);border-bottom:2px solid #1a2e1a">`;
+[{l:'POSITIONS',v:s.total,c:'#c8d8c8'},{l:'TOTAL VALUE',v:fm(s.totalValue),c:'#4a9eff'},{l:'NET PNL',v:(tPnl>=0?'+':'')+fm(Math.abs(tPnl)),c:tPnl>=0?'#3dd68c':'#f03f45'},{l:'LONG',v:s.longCount,c:'#3dd68c'},{l:'SHORT',v:s.shortCount,c:'#f03f45'}].forEach((x,i)=>{h+=`<div style="padding:9px 14px;border-right:${i<4?'1px solid #1a2e1a':'none'}"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px;margin-bottom:2px">${x.l}</div><div style="font-size:16px;font-weight:bold;color:${x.c};font-variant-numeric:tabular-nums">${x.v}</div></div>`});
+h+=`</div>`;
+h+=`<div style="display:flex;align-items:center;gap:8px;padding:6px 14px;background:#070e07;border-bottom:1px solid #1a2e1a"><span style="font-size:9px;color:#3dd68c;letter-spacing:2px;margin-right:8px">REGISTER</span>`;
+['all','long','short'].forEach(f=>{h+=`<button onclick="sf='${f}';ld()" style="font-size:9px;padding:2px 8px;border:1px solid ${sf===f?(f==='long'?'#3dd68c':f==='short'?'#f03f45':'#3dd68c'):'#1a2e1a'};background:${sf===f?'#1e3e1e':'transparent'};color:${sf===f?(f==='long'?'#3dd68c':f==='short'?'#f03f45':'#3dd68c'):'#3a5a3a'};cursor:pointer;font-family:'Courier New',monospace;letter-spacing:1px">${f==='all'?'ALL':f==='long'?'\u25B2 LONGS':'\u25BC SHORTS'}</button>`});
+h+=`<div style="margin-left:auto;display:flex;gap:6px">`;
+[['openValue','VALUE'],['upnl','PNL'],['leverage','LEV'],['liqDist','LIQ']].forEach(([k,l])=>{h+=`<button onclick="ts('${k}')" style="font-size:9px;padding:2px 7px;border:1px solid ${sb===k?'#3dd68c':'#1a2e1a'};background:${sb===k?'#1e3e1e':'transparent'};color:${sb===k?'#3dd68c':'#3a5a3a'};cursor:pointer;font-family:'Courier New',monospace">${l}${sb===k?' \u2193':''}</button>`});
+h+=`</div></div>`;
+h+=`<table style="width:100%;border-collapse:collapse;font-family:'Courier New',monospace"><thead><tr style="background:#070e07">`;
+['#','ADDRESS','MARKET','SIDE','VALUE','PNL','LEV','AGE','LIQ DIST','COHORT'].forEach(x=>{h+=`<th style="padding:5px 10px;text-align:${['#','ADDRESS','MARKET','COHORT'].includes(x)?'left':'right'};font-size:9px;color:#3a5a3a;letter-spacing:1px;border-bottom:1px solid #1a2e1a;font-weight:normal">${x}</th>`});
+h+=`</tr></thead><tbody>`;
+fl.forEach((p,i)=>{const bw=Math.round(((p.openValue||0)/mx)*100),pc=(p.upnl||0)>=0?'#3dd68c':'#f03f45',lc=(p.leverage||1)>15?'#f03f45':(p.leverage||1)>8?'#f5a623':'#3a5a3a',dc=(p.liqDist||10)<5?'#f03f45':(p.liqDist||10)<10?'#f5a623':'#3dd68c',isSel=selP?.address===p.address;
+h+=`<tr onclick="sp(${i})" style="border-bottom:1px solid #0d180d;border-left:3px solid ${isSel?'#3dd68c':p.side==='long'?'#3dd68c22':'#f03f4522'};background:${isSel?'#0d1f0d':'transparent'};cursor:pointer"><td style="padding:6px 10px;font-size:11px;color:#3a5a3a">${i+1}</td><td style="padding:6px 10px;font-size:11px;color:#4a9eff;font-family:'Courier New',monospace">${p.address}</td><td style="padding:6px 10px;font-size:12px;font-weight:bold;color:#fff">${p.market?.replace('-PERP','')}</td><td style="padding:6px 10px;font-size:10px;font-weight:bold;color:${p.side==='long'?'#3dd68c':'#f03f45'}">${p.side==='long'?'\u25B2 LONG':'\u25BC SHORT'}</td><td style="padding:6px 10px;text-align:right;font-size:13px;font-weight:bold;color:#fff;font-variant-numeric:tabular-nums">${fm(p.openValue)}<div style="width:60px;height:2px;background:#1e3e1e;margin-left:auto;margin-top:3px"><div style="width:${bw}%;height:100%;background:${p.side==='long'?'#3dd68c':'#f03f45'}"></div></div></td><td style="padding:6px 10px;text-align:right;font-size:12px;font-weight:bold;color:${pc};font-variant-numeric:tabular-nums">${(p.upnl||0)>=0?'+':''}${fm(Math.abs(p.upnl||0))}<div style="font-size:9px;opacity:0.7">(${(p.upnlPct||0)>0?'+':''}${(p.upnlPct||0).toFixed(1)}%)</div></td><td style="padding:6px 10px;text-align:right;font-size:12px;font-weight:bold;color:${lc};font-variant-numeric:tabular-nums">${p.leverage}\u00D7</td><td style="padding:6px 10px;text-align:right;font-size:11px;color:#3a5a3a;font-variant-numeric:tabular-nums">${p.ageDays}d</td><td style="padding:6px 10px;text-align:right;font-size:12px;font-weight:bold;color:${dc};font-variant-numeric:tabular-nums">${(p.liqDist||0).toFixed(1)}%</td><td style="padding:6px 10px;font-size:10px;color:${p.cohort==='Smart Money'?'#4a9eff':p.cohort==='Whale'?'#3dd68c':p.cohort?.includes('Rekt')?'#f03f45':'#3a5a3a'}">${p.cohort}</td></tr>`});
+h+=`</tbody></table>`;
+if(selP){const p=selP;h+=`<div style="background:#070e07;border-top:1px solid #1a2e1a;padding:12px 14px"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><span style="font-size:9px;color:#3dd68c;letter-spacing:2px">${p.address} DETAIL</span><button onclick="selP=null;ld()" style="background:none;border:1px solid #1a2e1a;color:#3a5a3a;padding:2px 8px;cursor:pointer;font-family:'Courier New',monospace;font-size:10px">\u2715</button></div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#1a2e1a">`;
+[{l:'SIDE',v:p.side.toUpperCase(),c:p.side==='long'?'#3dd68c':'#f03f45'},{l:'VALUE',v:fm(p.openValue),c:'#fff'},{l:'PNL',v:(p.upnl>0?'+':'')+fm(Math.abs(p.upnl)),c:p.upnl>0?'#3dd68c':'#f03f45'},{l:'LEVERAGE',v:p.leverage+'\u00D7',c:(p.leverage||1)>15?'#f03f45':'#3a5a3a'},{l:'LIQ DIST',v:(p.liqDist||0).toFixed(1)+'%',c:(p.liqDist||10)<5?'#f03f45':'#3dd68c'},{l:'AGE',v:p.ageDays+'d',c:'#3a5a3a'},{l:'EQUITY',v:fm(p.equity),c:'#3a5a3a'},{l:'EXPOSURE',v:(p.exposureRatio||0).toFixed(1)+'\u00D7',c:'#c8d8c8'},{l:'COHORT',v:p.cohort,c:'#4a9eff'},{l:'PRIVATE',v:'HIDDEN',c:'#4a9eff'}].forEach(x=>{h+=`<div style="background:#070e07;padding:7px 10px"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1px;margin-bottom:2px">${x.l}</div><div style="font-size:12px;font-weight:bold;color:${x.c};font-variant-numeric:tabular-nums">${x.v}</div></div>`});
+h+=`</div></div>`}
+h+=`<div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #3dd68c">`;
+[{l:'TRACKED',v:fm(s.totalValue),c:'#4a9eff'},{l:'NET PNL',v:(tPnl>=0?'+':'')+fm(Math.abs(tPnl)),c:tPnl>=0?'#3dd68c':'#f03f45'},{l:'CRITICAL',v:fl.filter(p=>(p.liqDist||10)<5).length+' pos',c:'#f03f45'},{l:'ANON',v:'Est. 35%',c:'#4a9eff'}].forEach((x,i)=>{h+=`<div style="padding:7px 14px;border-right:${i<3?'1px solid #1a2e1a':'none'};display:flex;align-items:baseline;gap:8px"><span style="font-size:9px;color:#3a5a3a;letter-spacing:1px">${x.l}</span><span style="font-size:12px;font-weight:bold;color:${x.c};font-variant-numeric:tabular-nums">${x.v}</span></div>`});
+h+=`</div></div>`;return h}
+function sp(i){if(!_lp)return;let fl=_lp.positions.filter(p=>sf==='all'||p.side===sf);fl.sort((a,b)=>{const av=a[sb]||0,bv=b[sb]||0;return sd==='desc'?bv-av:av-bv});const p=fl[i];selP=selP?.address===p?.address?null:p;document.getElementById('content').innerHTML=rLP(_lp)}
+function ts(k){if(sb===k)sd=sd==='desc'?'asc':'desc';else{sb=k;sd='desc'}ld()}
+
+function rAL(dv){let h='';if(dv?.signals){h+='<div style="font-size:10px;color:#3a4550;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;font-weight:700">Current divergence</div><div class="sc">';dv.signals.slice(0,5).forEach(s=>{h+=`<div class="scp" style="border-color:${(s.signalColor||'#8a8f98')}33"><span style="font-size:11px;font-weight:700">${s.market?.replace('-PERP','')}</span><span style="font-size:16px;font-weight:900;color:${s.signalColor};line-height:1">${(s.divergenceScore||0)>0?'+':''}${(s.divergenceScore||0).toFixed(2)}</span><span style="font-size:9px;font-weight:700;text-transform:uppercase;color:${s.signalColor}">${s.signal}</span></div>`});h+='</div>'}
+if(!aD.alerts.length)h+='<div style="text-align:center;padding:40px;color:#3a4550"><div style="font-size:15px;font-weight:700;margin-bottom:6px">No alerts set</div><div style="font-size:12px">Create one below</div></div>';
+else aD.alerts.forEach(a=>{const dc=a.direction==='bearish'?'#f03f45':a.direction==='bullish'?'#3dd68c':'#f5a623',sig=dv?.signals?.find(s=>s.market===a.market),sc=sig?.divergenceScore||0;
+h+=`<div class="ac" style="${!a.active?'opacity:0.5':''}"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-size:13px;font-weight:700;margin-bottom:4px">${a.label||a.market+' '+a.direction}</div><div style="font-size:11px;color:#4a5a6a">${a.market?.replace('-PERP','')} \u00B7 <span style="color:${dc}">${a.direction}</span> \u00B7 \u00B1${a.threshold}</div>${sig?`<div style="font-size:11px;color:#4a5a6a;margin-top:4px">Now: <span style="color:${sig.signalColor};font-weight:700">${sc>0?'+':''}${sc.toFixed(2)}</span> ${Math.abs(sc)>a.threshold?'<span style="color:#3dd68c">\u2713 crossed</span>':'<span style="color:#3a4550">not yet</span>'}</div>`:''}</div><div style="display:flex;gap:6px"><button class="fbtn" onclick="taf('${a.id}')">${a.active?'Pause':'Enable'}</button><button class="fbtn" style="color:#f03f45" onclick="daf('${a.id}')">Delete</button></div></div></div>`});
+h+=`<button class="cbtn" onclick="caf()">+ New smart money alert</button>`;
+if(aD.history.length){h+='<div style="font-size:10px;color:#3a4550;text-transform:uppercase;margin-top:16px;margin-bottom:8px;font-weight:700">History</div>';aD.history.forEach(x=>{h+=`<div class="ac" style="padding:10px 14px"><div style="display:flex;gap:10px"><div style="width:8px;height:8px;border-radius:50%;background:${(x.score||0)<0?'#f03f45':'#3dd68c'};margin-top:4px;flex-shrink:0"></div><div><div style="font-size:12px;font-weight:600;margin-bottom:2px">${x.message}</div><div style="font-size:10px;color:#5a6b7d">${x.market} \u00B7 Score ${(x.score||0)>0?'+':''}${x.score}</div></div></div></div>`})}
+return h}
+async function caf(){const m=prompt('Market:','BTC-PERP');if(!m)return;const th=parseFloat(prompt('Threshold (0.5-5):','2.0'));if(isNaN(th))return;const dir=prompt('Direction (bearish/bullish/any):','bearish');if(!dir)return;const lb=prompt('Label:',m.replace('-PERP','')+' '+dir);try{await fetch('/api/intel/alerts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:'0xdemo',market:m,threshold:th,direction:dir,label:lb})});ld()}catch(e){alert(e.message)}}
+async function taf(id){await fetch(`/api/intel/alerts/0xdemo/${id}/toggle`,{method:'PATCH'}).catch(()=>{});ld()}
+async function daf(id){await fetch(`/api/intel/alerts/0xdemo/${id}`,{method:'DELETE'}).catch(()=>{});ld()}
+
+// Scenario Mode
+let scMkt='BTC-PERP',scDelta=0,scResult=null,scHist=[];
+function fP(n){return'$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:0})}
+async function runSc(mkt,d){
+  try{const r=await fetch(`/api/intel/scenario?market=${mkt}&delta=${d}`);const data=await r.json();
+  if(data.ok){scResult=data.data;scHist=[{market:mkt,delta:d,result:data.data},...scHist.slice(0,9)]}
+  }catch(e){console.warn(e)}
+  document.getElementById('content').innerHTML=rSC();
+  document.getElementById('status').textContent='\u2713 scenario';document.getElementById('status').className='st ok';
+}
+function onScSlide(v){scDelta=parseFloat(v);clearTimeout(window._scDb);window._scDb=setTimeout(()=>runSc(scMkt,scDelta),200);document.getElementById('scVal').textContent=(scDelta>0?'+':'')+scDelta.toFixed(1)+'%';document.getElementById('scVal').style.color=scDelta>0?'#3dd68c':scDelta<0?'#f03f45':'#8a8f98'}
+function rSC(){
+  const dc=scDelta===0?'#c8d8c8':scDelta>0?'#3dd68c':'#f03f45';
+  let h=`<div style="background:#060c0f;font-family:'Courier New',monospace;padding:0">`;
+  h+=`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 14px;background:#070e07;border-bottom:1px solid #1a2e1a"><span style="font-size:9px;color:#3a5a3a;letter-spacing:2px">SURGE \u00B7 SCENARIO STRESS TEST \u00B7 SST-001</span></div>`;
+  h+=`<div style="display:grid;grid-template-columns:1fr 1fr;min-height:350px">`;
+  // Left: controls
+  h+=`<div style="border-right:1px solid #1a2e1a;padding:16px">`;
+  h+=`<div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px;margin-bottom:8px">MARKET</div><div style="display:flex;gap:4px;margin-bottom:16px">`;
+  ['BTC-PERP','ETH-PERP','SOL-PERP','BNB-PERP'].forEach(m=>{h+=`<button onclick="scMkt='${m}';scDelta=0;runSc('${m}',0)" style="flex:1;padding:8px 4px;border:1px solid ${scMkt===m?'#3dd68c':'#1a2e1a'};background:${scMkt===m?'#1e3e1e':'transparent'};color:${scMkt===m?'#3dd68c':'#3a5a3a'};cursor:pointer;font-family:'Courier New',monospace;font-size:11px;font-weight:bold;letter-spacing:1px">${m.replace('-PERP','')}</button>`});
+  h+=`</div>`;
+  h+=`<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px">PRICE DELTA</div><div id="scVal" style="font-size:32px;font-weight:bold;color:${dc};font-variant-numeric:tabular-nums;letter-spacing:-1px">${scDelta>0?'+':''}${scDelta.toFixed(1)}%</div></div>`;
+  if(scResult)h+=`<div style="font-size:11px;color:#3a5a3a;margin-bottom:10px;font-variant-numeric:tabular-nums">$${Number(scResult.currentPrice).toLocaleString()} \u2192 <span style="color:${dc};font-weight:bold">$${Number(scResult.scenarioPrice).toLocaleString()}</span></div>`;
+  h+=`<input type="range" min="-15" max="15" step="0.5" value="${scDelta}" oninput="onScSlide(this.value)" style="width:100%;accent-color:${scDelta>=0?'#3dd68c':'#f03f45'};cursor:pointer;margin-bottom:12px">`;
+  h+=`<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px">`;
+  [-10,-5,-2,0,2,5,10].forEach(v=>{h+=`<button onclick="scDelta=${v};runSc(scMkt,${v})" style="padding:5px 10px;border:1px solid ${scDelta===v?(v>0?'#3dd68c':v<0?'#f03f45':'#3dd68c'):'#1a2e1a'};background:${scDelta===v?'#1e3e1e':'transparent'};color:${scDelta===v?(v>0?'#3dd68c':v<0?'#f03f45':'#c8d8c8'):'#3a5a3a'};cursor:pointer;font-family:'Courier New',monospace;font-size:10px;font-variant-numeric:tabular-nums">${v>0?'+':''}${v}%</button>`});
+  h+=`</div>`;
+  // History
+  h+=`<div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px;margin-bottom:8px">HISTORY</div>`;
+  if(!scHist.length)h+=`<div style="font-size:10px;color:#1e3e1e;letter-spacing:1px">MOVE SLIDER TO RUN SCENARIO</div>`;
+  else scHist.slice(0,6).forEach(x=>{const cc=x.result.cascadeRisk>7?'#f03f45':x.result.cascadeRisk>5?'#f5a623':x.result.cascadeRisk>3?'#f5a623':'#3dd68c';h+=`<div onclick="scMkt='${x.market}';scDelta=${x.delta};runSc('${x.market}',${x.delta})" style="display:grid;grid-template-columns:50px 50px 1fr 80px;gap:8px;padding:5px 0;border-bottom:1px solid #0d180d;cursor:pointer;align-items:center"><span style="font-size:11px;font-weight:bold;color:${x.delta>0?'#3dd68c':x.delta<0?'#f03f45':'#c8d8c8'};font-variant-numeric:tabular-nums">${x.delta>0?'+':''}${x.delta}%</span><span style="font-size:10px;color:#fff;font-weight:bold">${x.market}</span><span style="font-size:9px;color:${cc}">${x.result.cascadeLabel}</span><span style="font-size:9px;color:#3a5a3a;text-align:right">${fm(x.result.triggered.totalValue)}</span></div>`});
+  h+=`</div>`;
+  // Right: result
+  h+=`<div style="padding:16px;overflow:auto">`;
+  if(scResult){
+    const r=scResult,t=r.triggered,cc=r.cascadeRisk>7?'#f03f45':r.cascadeRisk>5?'#f5a623':r.cascadeRisk>3?'#f5a623':'#3dd68c';
+    h+=`<div style="padding:16px;background:#070e07;border:1px solid ${cc}44;margin-bottom:12px"><div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap"><div><div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px;margin-bottom:4px">CASCADE RISK</div><div style="font-size:52px;font-weight:bold;color:${cc};font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-2px">${r.cascadeRisk.toFixed(1)}<span style="font-size:18px;opacity:0.5">/10</span></div><div style="font-size:11px;color:${cc};letter-spacing:2px;margin-top:6px;font-weight:bold">${r.cascadeLabel}</div></div><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1a2e1a">`;
+    [{l:'LONG CLUSTERS',v:t.longs,c:'#f03f45'},{l:'SHORT CLUSTERS',v:t.shorts,c:'#3dd68c'},{l:'LONG LIQ',v:fm(t.longValue),c:'#f03f45'},{l:'SHORT LIQ',v:fm(t.shortValue),c:'#3dd68c'},{l:'TOTAL LIQ',v:fm(t.totalValue),c:'#fff'},{l:'FUNDING',v:(r.fundingImpact*100).toFixed(4)+'%',c:'#4a9eff'}].forEach(x=>{h+=`<div style="background:#070e07;padding:7px 10px"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1px;margin-bottom:2px">${x.l}</div><div style="font-size:13px;font-weight:bold;color:${x.c};font-variant-numeric:tabular-nums">${x.v}</div></div>`});
+    h+=`</div></div></div>`;
+    h+=`<div style="padding:12px 14px;background:#070e07;border:1px solid #1a2e1a"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px;margin-bottom:8px">NARRATIVE</div><div style="font-size:11px;color:#8a9a8a;line-height:1.7;border-left:2px solid ${cc};padding-left:10px">`;
+    if(scDelta===0)h+='Current state. Drag slider to simulate.';
+    else if(scDelta<0)h+=`If ${scMkt.replace('-PERP','')} drops ${Math.abs(scDelta).toFixed(1)}% to $${Number(r.scenarioPrice).toLocaleString()}, ${t.longs} long clusters trigger releasing ${fm(t.longValue)} forced selling. ${r.cascadeRisk>5?'HIGH cascade risk.':'Manageable.'}`;
+    else h+=`If ${scMkt.replace('-PERP','')} rises ${scDelta.toFixed(1)}% to $${Number(r.scenarioPrice).toLocaleString()}, ${t.shorts} short clusters trigger releasing ${fm(t.shortValue)} forced buying. ${r.cascadeRisk>5?'HIGH squeeze risk.':'Manageable.'}`;
+    h+=`</div></div>`;
+  }
+  h+=`</div></div>`;
+  h+=`<div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #3dd68c">`;
+  if(scResult){const r=scResult,cc=r.cascadeRisk>7?'#f03f45':r.cascadeRisk>5?'#f5a623':'#3dd68c';
+  [{l:'CASCADE',v:r.cascadeRisk.toFixed(1)+'/10',c:cc},{l:'TOTAL LIQ',v:fm(r.triggered.totalValue),c:'#f03f45'},{l:'LONG EXP',v:fm(r.triggered.longValue),c:'#f03f45'},{l:'SHORT EXP',v:fm(r.triggered.shortValue),c:'#3dd68c'}].forEach((x,i)=>{h+=`<div style="padding:7px 14px;border-right:${i<3?'1px solid #1a2e1a':'none'};display:flex;align-items:baseline;gap:8px"><span style="font-size:9px;color:#3a5a3a;letter-spacing:1px">${x.l}</span><span style="font-size:12px;font-weight:bold;color:${x.c};font-variant-numeric:tabular-nums">${x.v}</span></div>`})}
+  h+=`</div></div>`;return h;
+}
+
+// Fill Quality — Bloomberg style
+async function rFQ(){
+  try{
+    const [r1,r2]=await Promise.all([fetch('/api/fillquality/0xdemo').then(r=>r.json()),fetch('/api/fillquality/platform/summary').then(r=>r.json())]);
+    const d=r1.ok?r1.data:r1;const p=r2.ok?r2.data:{};const pl=p.platform||{};
+    const sc=d.score||0,col=sc>=80?'#3dd68c':sc>=60?'#f5a623':'#f03f45',mx2=Math.max(d.privateSlippage||0,d.publicSlippage||0,0.01);
+    const imp2=d.publicSlippage>0?Math.round((1-(d.privateSlippage||0)/(d.publicSlippage||0.001))*100):0;
+    let h=`<div style="background:#060c0f;font-family:'Courier New',monospace;padding:0">`;
+    h+=`<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 14px;background:#070e07;border-bottom:1px solid #1a2e1a"><span style="font-size:9px;color:#3a5a3a;letter-spacing:2px">SURGE \u00B7 FILL QUALITY ANALYTICS \u00B7 FQA-001</span><span style="font-size:9px;padding:2px 7px;border:1px solid #1a3a5a;color:#4a9eff">\u25A0 PRIVATE ON</span></div>`;
+    // Platform banner
+    if(pl.headline)h+=`<div style="padding:10px 14px;background:#3dd68c08;border-bottom:1px solid #3dd68c30;display:flex;align-items:center;gap:16px"><span style="font-size:11px;color:#3dd68c">\u25A0</span><div><div style="font-size:12px;font-weight:bold;color:#3dd68c;letter-spacing:0.5px">${pl.headline.toUpperCase()}</div><div style="font-size:10px;color:#3a5a3a;margin-top:2px">PRIVATE: ${fmtPct(pl.avgPrivateSlippage)} \u00B7 PUBLIC: ${fmtPct(pl.avgPublicSlippage)}</div></div><div style="margin-left:auto;font-size:28px;font-weight:bold;color:#3dd68c;font-variant-numeric:tabular-nums;letter-spacing:-1px">${pl.improvement}%<span style="font-size:12px;opacity:0.5"> BETTER</span></div></div>`;
+    // Score + slippage
+    h+=`<div style="display:grid;grid-template-columns:180px 1fr;border-bottom:1px solid #1a2e1a"><div style="border-right:1px solid #1a2e1a;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px">FILL QUALITY SCORE</div><div style="font-size:48px;font-weight:bold;color:${col};font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-2px">${sc}</div><div style="font-size:9px;color:${col};letter-spacing:2px">${sc>=80?'EXCELLENT':sc>=60?'GOOD':'FAIR'}</div></div>`;
+    h+=`<div style="padding:16px"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px;margin-bottom:12px">SLIPPAGE COMPARISON</div>`;
+    [{l:'\u25A0 PRIVATE',v:d.privateSlippage||0,n:d.privateFills||0,c:'#3dd68c'},{l:'\u25CB PUBLIC',v:d.publicSlippage||0,n:d.publicFills||0,c:'#f03f45'}].forEach(x=>{h+=`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;margin-bottom:5px"><span style="font-size:10px;color:${x.c};font-weight:bold">${x.l}</span><div style="display:flex;gap:12px"><span style="font-size:10px;color:#3a5a3a">${x.n} fills</span><span style="font-size:13px;font-weight:bold;color:${x.c};font-variant-numeric:tabular-nums">${fmtPct(x.v)}</span></div></div><div style="height:8px;background:#1e3e1e"><div style="width:${Math.round(x.v/mx2*100)}%;height:100%;background:${x.c};transition:width .5s"></div></div></div>`});
+    if(imp2>0)h+=`<div style="padding:8px 10px;background:#070e07;border:1px solid #3dd68c30;font-size:10px;color:#8a9a8a;line-height:1.6">${imp2}% LESS SLIPPAGE WITH PRIVATE MODE</div>`;
+    h+=`</div></div>`;
+    // Stats
+    h+=`<div style="display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #1a2e1a">`;
+    [{l:'TOTAL FILLS',v:d.totalFills||0,c:'#c8d8c8'},{l:'PRIVATE FILLS',v:`${d.privateFills||0} (${d.privatePct||0}%)`,c:'#4a9eff'},{l:'AVG SLIPPAGE',v:fmtPct(d.avgSlippage||0),c:col},{l:'SAVED',v:fm(d.slippageSaved||0),c:'#3dd68c'}].forEach((s,i)=>{h+=`<div style="padding:12px 16px;border-right:${i<3?'1px solid #1a2e1a':'none'}"><div style="font-size:9px;color:#3a5a3a;letter-spacing:1.5px;margin-bottom:4px">${s.l}</div><div style="font-size:18px;font-weight:bold;color:${s.c};font-variant-numeric:tabular-nums">${s.v}</div></div>`});
+    h+=`</div>`;
+    // Fills table
+    if(d.recentFills?.length){
+      h+=`<div style="padding:6px 14px;background:#070e07;border-bottom:1px solid #1a2e1a"><span style="font-size:9px;color:#3dd68c;letter-spacing:2px">RECENT FILL REGISTER</span></div>`;
+      h+=`<table style="width:100%;border-collapse:collapse;font-family:'Courier New',monospace"><thead><tr style="background:#070e07">`;
+      ['MARKET','SIDE','MODE','SUB PRICE','FILL PRICE','SLIPPAGE','NOTIONAL'].forEach(x=>{h+=`<th style="padding:5px 10px;text-align:${['MARKET','MODE'].includes(x)?'left':'right'};font-size:9px;color:#3a5a3a;letter-spacing:1px;border-bottom:1px solid #1a2e1a;font-weight:normal">${x}</th>`});
+      h+=`</tr></thead><tbody>`;
+      d.recentFills.slice(0,10).forEach(f=>{h+=`<tr style="border-bottom:1px solid #0d180d;background:${f.isPrivate?'#3dd68c05':'transparent'}"><td style="padding:6px 10px;font-size:12px;font-weight:bold;color:#fff">${(f.market||'').replace('-PERP','')}</td><td style="padding:6px 10px;text-align:right;font-size:10px;font-weight:bold;color:${f.side==='buy'?'#3dd68c':'#f03f45'}">${(f.side||'').toUpperCase()}</td><td style="padding:6px 10px"><span style="font-size:9px;padding:2px 6px;border:1px solid ${f.isPrivate?'#3dd68c44':'#1a2e1a'};color:${f.isPrivate?'#3dd68c':'#3a5a3a'};background:${f.isPrivate?'#3dd68c08':'transparent'}">${f.isPrivate?'\u25A0 PRIV':'\u25CB PUB'}</span></td><td style="padding:6px 10px;text-align:right;font-size:11px;color:#3a5a3a;font-variant-numeric:tabular-nums">$${(f.submissionPrice||0).toLocaleString('en-US',{maximumFractionDigits:2})}</td><td style="padding:6px 10px;text-align:right;font-size:11px;color:#c8d8c8;font-variant-numeric:tabular-nums">$${(f.fillPrice||0).toLocaleString('en-US',{maximumFractionDigits:2})}</td><td style="padding:6px 10px;text-align:right;font-size:12px;font-weight:bold;color:${(f.slippage||0)>0.05?'#f03f45':'#3dd68c'};font-variant-numeric:tabular-nums">${fmtPct(f.slippage||0,4)}</td><td style="padding:6px 10px;text-align:right;font-size:11px;color:#3a5a3a;font-variant-numeric:tabular-nums">${fm(f.notional||0)}</td></tr>`});
+      h+=`</tbody></table>`}
+    // Bottom strip
+    h+=`<div style="display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #3dd68c">`;
+    [{l:'SCORE',v:sc+'/100',c:col},{l:'PRIV SLIP',v:fmtPct(d.privateSlippage||0),c:'#3dd68c'},{l:'PUB SLIP',v:fmtPct(d.publicSlippage||0),c:'#f03f45'},{l:'IMPROVEMENT',v:imp2+'%',c:'#3dd68c'}].forEach((s,i)=>{h+=`<div style="padding:7px 14px;border-right:${i<3?'1px solid #1a2e1a':'none'};display:flex;align-items:baseline;gap:8px"><span style="font-size:9px;color:#3a5a3a;letter-spacing:1px">${s.l}</span><span style="font-size:12px;font-weight:bold;color:${s.c};font-variant-numeric:tabular-nums">${s.v}</span></div>`});
+    h+=`</div></div>`;return h;
+  }catch(e){return`<pre style="color:#f03f45">${e.message}</pre>`}
+}
+function fmtPct(v,dec){return(v||0).toFixed(dec||3)+'%'}
+
+async function ld(){const el=document.getElementById('content'),st=document.getElementById('status');st.textContent='Fetching...';st.className='st';
+try{if(cur==='fillquality'){el.innerHTML=await rFQ();st.textContent='\u2713 Fill Quality';st.className='st ok';document.getElementById('ftr').textContent='Updated '+new Date().toLocaleTimeString();return}
+if(cur==='scenario'){runSc(scMkt,scDelta);document.getElementById('ftr').textContent='Updated '+new Date().toLocaleTimeString();return}
+if(cur==='health'){el.innerHTML=rHL();st.textContent='\u2713 My Health';st.className='st ok';document.getElementById('ftr').textContent='Updated '+new Date().toLocaleTimeString();return}
+const ep={heatmap:'/api/intel/heatmap',cohorts:'/api/intel/cohorts-v2/equity',divergence:'/api/intel/divergence',largest:'/api/intel/largest',alerts:'/api/intel/divergence'};
+const r=await fetch(ep[cur]),d=await r.json();
+if(cur==='alerts'){const a=await fetch('/api/intel/alerts/0xdemo').then(r=>r.json());if(a.ok)aD={alerts:a.alerts||[],history:a.history||[]}}
+if(d.ok){st.textContent='\u2713 '+cur;st.className='st ok';
+if(cur==='heatmap')el.innerHTML=rHM(d.data);else if(cur==='cohorts')el.innerHTML=rCO(d.data);else if(cur==='divergence')el.innerHTML=rDV(d.data);else if(cur==='largest'){_lp=d.data;el.innerHTML=rLP(d.data)}else if(cur==='alerts')el.innerHTML=rAL(d.data)}
+else{st.textContent='\u2717 API error';st.className='st err'}}catch(e){st.textContent='\u2717 '+e.message;st.className='st err';el.innerHTML='<pre style="color:#f03f45">'+e.stack+'</pre>'}
+document.getElementById('ftr').textContent='Updated '+new Date().toLocaleTimeString()}
+ld();setInterval(ld,6000);
+</script>
+</div>
+</body>
+</html>

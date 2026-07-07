@@ -1,0 +1,81 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 280px 360px;
+  grid-template-rows: 1fr auto;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.left-col {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+  grid-row: 1;
+}
+
+.mid-col {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+  grid-row: 1;
+}
+
+.right-col {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  grid-row: 1;
+}
+
+.bottom-col {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  border-top: 1px solid var(--border);
+  height: 220px;
+  overflow: hidden;
+}
+
+/* ── MOBILE RESPONSIVE ─────────────────────────── */
+
+/* Tablet: hide orderbook, stack columns */
+@media (max-width: 1024px) {
+  .body {
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: 1fr auto;
+  }
+  .mid-col { display: none; }
+  .right-col { grid-column: 2; }
+  .bottom-col { grid-column: 1 / -1; }
+}
+
+/* Mobile: chart-first trading layout */
+@media (max-width: 768px) {
+  .app {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .body {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    overflow: hidden;
+  }
+  .left-col {
+    grid-row: 1;
+    border-right: none;
+    min-height: 0;
+  }
+  .mid-col { display: none; }
+  .right-col { display: none; }
+  .bottom-col { display: none; }
+}

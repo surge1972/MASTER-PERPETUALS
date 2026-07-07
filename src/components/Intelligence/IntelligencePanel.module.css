@@ -1,0 +1,128 @@
+.wrap{display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;background:#0a0e13}
+.header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px 8px;border-bottom:1px solid #1a2535;flex-shrink:0;gap:12px;flex-wrap:wrap}
+.headerL{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0;flex:1}
+.headerR{display:flex;align-items:center;gap:6px;margin-left:auto}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;color:#3dd68c;text-transform:uppercase;flex-shrink:0}
+.tabs{display:flex;gap:2px;background:rgba(255,255,255,0.04);border-radius:7px;padding:3px;overflow-x:auto;scrollbar-width:none;flex-shrink:1;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:5px 14px;background:none;border:none;border-radius:5px;color:#4a5a6a;font-size:12px;cursor:pointer;font-family:inherit;font-weight:500;transition:all .12s;white-space:nowrap}
+.tab:hover{color:#8a8f98}
+.tabOn{background:#141f2e;color:#fff}
+.livePill{display:flex;align-items:center;gap:5px;font-size:10px;color:#5a6b7d;background:rgba(255,255,255,0.04);border:1px solid #1a2535;border-radius:5px;padding:3px 8px}
+.liveDot{width:5px;height:5px;border-radius:50%;background:#3dd68c;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.statPill{font-size:10px;font-weight:700;background:rgba(255,255,255,0.04);border:1px solid #1a2535;border-radius:5px;padding:3px 8px}
+.updateTime{font-size:10px;color:#3a4550}
+.content{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.loading{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;color:#8a8f98;font-size:14px}
+
+/* ── Heatmap grid ── */
+.gridWrap{flex:1;min-height:0;overflow:auto;padding:12px 16px}
+.colHeaders{display:flex;margin-bottom:4px;gap:3px}
+.rowLabel{width:86px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;gap:1px;padding-right:6px}
+.colH{flex:1;min-width:56px;text-align:center;font-size:10px;color:#4a5a6a;font-weight:600}
+.hmRow{display:flex;align-items:stretch;gap:3px;margin-bottom:3px}
+.assetName{font-size:12px;font-weight:800;color:#fff;white-space:nowrap}
+.assetOI{font-size:9px;color:#3a4550}
+.assetBias{font-size:9px;font-weight:700;margin-top:1px}
+
+/* ── Cells ── */
+.cell{
+  flex:1;min-width:56px;min-height:44px;border-radius:5px;
+  border:1px solid rgba(255,255,255,0.04);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;
+  transition:transform .1s,filter .1s,border-color .1s;
+  gap:2px;user-select:none;
+}
+.cellHover{
+  transform:scale(1.06);
+  filter:brightness(1.25);
+  border-color:rgba(255,255,255,0.3) !important;
+  z-index:20;
+}
+.cellPct{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.cellSub{font-size:8px;font-weight:600;line-height:1}
+
+/* ── Inline tooltip (absolute, attached to cell) ── */
+.inlineTT{
+  background:#0f1c2e;border:1px solid #2a3a50;border-radius:10px;
+  padding:12px 14px;width:240px;
+  white-space:nowrap;
+  box-shadow:0 8px 32px rgba(0,0,0,0.8);
+}
+.ttHead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ttAsset{font-size:13px;font-weight:800;color:#fff}
+.ttDivider{height:1px;background:#1a2535;margin:6px 0}
+.ttRows{display:flex;flex-direction:column;gap:4px}
+.ttRow{display:flex;justify-content:space-between;gap:16px;font-size:11px}
+.ttRow span:first-child{color:#4a5a6a}
+.ttRow span:last-child{color:#e1e4e8;font-weight:500;font-variant-numeric:tabular-nums}
+.ttBarWrap{margin-top:2px}
+.ttBar{display:flex;height:5px;background:#1a2535;border-radius:3px;overflow:hidden;margin-bottom:4px}
+.ttBarLabels{display:flex;justify-content:space-between;font-size:9px;font-weight:700}
+
+/* ── Personal health stats ── */
+.phSummary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.phStatCard{background:#0d1520;border:1px solid #1a2535;border-radius:8px;padding:10px 12px}
+.phStatVal{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;margin-bottom:3px}
+.phStatLbl{font-size:9px;color:#4a5a6a;text-transform:uppercase;letter-spacing:0.5px}
+
+/* ── Cohort table ── */
+.cohortWrap{flex:1;min-height:0;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.cohortModes{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.cohortModeLabel{font-size:11px;color:#3a4550;margin-right:4px}
+.modeBtn{padding:4px 12px;background:none;border:1px solid #1a2535;border-radius:5px;color:#4a5a6a;font-size:11px;cursor:pointer;font-family:inherit;transition:all .12s}
+.modeBtn:hover{color:#fff}
+.modeBtnOn{background:#141f2e;color:#fff;border-color:#2a3a50}
+.cohortTable{display:flex;flex-direction:column;gap:1px;flex:1;overflow:auto}
+.cohortHead{display:grid;grid-template-columns:160px 80px 160px 160px 80px 70px 130px;gap:8px;padding:5px 10px;font-size:9px;color:#3a4550;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #1a2535;flex-shrink:0}
+.cohortRow{display:grid;grid-template-columns:160px 80px 160px 160px 80px 70px 130px;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(26,37,53,0.5);align-items:center;transition:background .1s}
+.cohortRow:hover{background:rgba(255,255,255,0.02)}
+.cohortName{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#fff}
+.cohortDot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.cohortRange{font-size:10px;color:#3a4550;font-weight:400}
+.cohortVal{font-size:12px;color:#8a8f98;font-variant-numeric:tabular-nums}
+.cohortInPos{display:flex;flex-direction:column;gap:3px}
+.cohortPosBar{height:3px;background:#1a2535;border-radius:2px;overflow:hidden;width:100%}
+.cohortInPos span{font-size:10px;color:#5a6b7d}
+.cohortLSBars{display:flex;flex-direction:column;gap:3px}
+.cohortLBar{display:flex;height:4px;border-radius:3px;overflow:hidden;width:100%}
+.cohortLSLabel{display:flex;justify-content:space-between;font-size:9px}
+.biasBadge{display:inline-block;font-size:9px;font-weight:700;padding:3px 7px;border-radius:4px;white-space:nowrap;letter-spacing:0.3px}
+
+/* ── Divergence ── */
+.divWrap{flex:1;min-height:0;overflow:auto;padding:12px 16px;display:flex;flex-direction:column;gap:14px}
+.divHero{display:grid;grid-template-columns:180px 1fr;gap:20px;background:#0d1520;border:1px solid #1a2535;border-radius:10px;padding:18px;flex-shrink:0}
+.divHeroLeft{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.divLabel{font-size:10px;color:#3a4550;text-transform:uppercase;letter-spacing:1px}
+.divScore{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.divSignal{font-size:13px;font-weight:700}
+.divHeroRight{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.divGroup{display:flex;flex-direction:column;gap:5px}
+.divGroupLabel{font-size:10px;color:#4a5a6a;font-weight:600}
+.divGroupBar{display:flex;height:6px;border-radius:3px;overflow:hidden}
+.divGroupSplit{display:flex;justify-content:space-between;font-size:10px;font-weight:600}
+.divTable{flex:1;background:#0d1520;border:1px solid #1a2535;border-radius:10px;overflow:hidden}
+.divHead{display:grid;grid-template-columns:80px 80px 130px 130px 140px 110px;gap:8px;padding:8px 14px;font-size:9px;color:#3a4550;text-transform:uppercase;border-bottom:1px solid #1a2535}
+.divRow{display:grid;grid-template-columns:80px 80px 130px 130px 140px 110px;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(26,37,53,0.5);align-items:center;transition:background .1s}
+.divRow:hover{background:rgba(255,255,255,0.02)}
+.divMarket{font-size:13px;font-weight:700;color:#fff}
+
+/* ── Layer 3: Liq proximity halo ── */
+.liqPulse{width:7px;height:7px;border-radius:50%;flex-shrink:0;animation:liqPulse 1.5s ease-in-out infinite}
+@keyframes liqPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.3;transform:scale(0.6)}}
+
+/* ── Layer 4: Smart money badge ── */
+.smartBadge{font-size:9px;font-weight:800;padding:1px 5px;border-radius:4px;border:1px solid;letter-spacing:0.3px;margin-top:2px;align-self:flex-start}
+
+/* ── Layer 5: Your position overlay ── */
+.myPosBadge{font-size:8px;font-weight:800;padding:1px 5px;border-radius:4px;border:1px solid;margin-top:1px;align-self:flex-start;letter-spacing:0.3px}
+
+/* ── Footer ── */
+.footer{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-top:1px solid #1a2535;flex-shrink:0;gap:12px;flex-wrap:wrap}
+.legend{display:flex;align-items:center;gap:12px}
+.legendItem{display:flex;align-items:center;gap:5px;font-size:10px;color:#5a6b7d}
+.legendDot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.legendNote{font-size:10px;color:#2a3540;margin-left:4px}
+.footerNote{font-size:10px;color:#3a4550}

@@ -1,0 +1,36 @@
+.wrap { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.header { padding: 8px 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.statsRow { display: flex; align-items: center; gap: 24px; margin-bottom: 8px; }
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.statLabel { font-size: 11px; color: var(--text-muted); }
+.statVal   { font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sparkline { margin-left: auto; }
+.periods   { display: flex; gap: 4px; }
+.periodBtn {
+  padding: 3px 10px; background: none; border: 1px solid var(--border);
+  border-radius: 3px; color: var(--text-muted); font-size: 12px;
+  cursor: pointer; font-family: var(--font); transition: all 0.15s;
+}
+.periodBtn:hover { color: #fff; }
+.periodBtn.periodActive { color: #fff; border-color: var(--blue); background: rgba(74,158,255,0.1); }
+.loading { padding: 20px; text-align: center; color: var(--text-muted); font-size: 13px; }
+.table { flex: 1; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+.thead {
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr 1.5fr;
+  padding: 5px 14px; font-size: 11px; color: var(--text-muted);
+  border-bottom: 1px solid rgba(30,35,41,0.6);
+  position: sticky; top: 0; background: var(--panel);
+}
+.tbody { }
+.row {
+  display: grid; grid-template-columns: 1.8fr 1fr 1fr 1fr 1.5fr;
+  padding: 6px 14px; font-size: 12px;
+  border-bottom: 1px solid rgba(30,35,41,0.4);
+}
+.row:hover { background: rgba(255,255,255,0.02); }
+.time { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.mkt  { color: var(--text); font-weight: 500; }
+.rate { font-variant-numeric: tabular-nums; font-weight: 500; }
+.payment { font-size: 11px; color: var(--text-muted); }
+.green { color: var(--green); }
+.red   { color: var(--red); }

@@ -1,0 +1,289 @@
+/* Mobile order sheet — only visible on small screens */
+.sheet { display: none; }
+
+@media (max-width: 768px) {
+  .sheet {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0c1219;
+    border-top: 1px solid #1e2d3d;
+    border-radius: 14px 14px 0 0;
+    z-index: 200;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    box-shadow: 0 -4px 24px rgba(0,0,0,0.5);
+    max-height: 60dvh;
+    overflow-y: auto;
+  }
+
+  .handle {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .handleBar {
+    width: 36px;
+    height: 4px;
+    background: #1e2d3d;
+    border-radius: 2px;
+  }
+
+  .typeTabs {
+    display: flex;
+    border-bottom: 1px solid #1a2535;
+    padding: 0 14px;
+    flex-shrink: 0;
+  }
+
+  .typeTab {
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #4a5a6a;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+    border-bottom: 2px solid transparent;
+    transition: color 0.12s;
+  }
+
+  .typeTabOn {
+    color: #fff;
+    border-bottom-color: #3dd68c;
+  }
+
+  .body {
+    padding: 10px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* Input rows */
+  .inputRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #0d1520;
+    border: 1px solid #1a2535;
+    border-radius: 8px;
+    padding: 0 12px;
+    height: 42px;
+  }
+
+  .inputLabel {
+    font-size: 11px;
+    color: #4a5a6a;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    width: 36px;
+    flex-shrink: 0;
+  }
+
+  .input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 8px 0;
+    outline: none;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+    -webkit-appearance: none;
+  }
+
+  .input::placeholder { color: #2a3540; }
+
+  .inputUnit {
+    font-size: 11px;
+    color: #3a4550;
+    flex-shrink: 0;
+  }
+
+  /* Size stepper */
+  .stepper {
+    display: flex;
+    align-items: center;
+    background: #0d1520;
+    border: 1px solid #1a2535;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 48px;
+  }
+
+  .stepBtn {
+    width: 48px;
+    height: 48px;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    font-family: inherit;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.1s;
+  }
+
+  .stepBtn:active { background: rgba(255,255,255,0.06); }
+
+  .stepVal {
+    flex: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .stepNum {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stepUnit {
+    font-size: 10px;
+    color: #3a4550;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Quick size buttons */
+  .quickRow {
+    display: flex;
+    gap: 4px;
+  }
+
+  .quickBtn {
+    flex: 1;
+    padding: 6px 0;
+    background: #0d1520;
+    border: 1px solid #1a2535;
+    border-radius: 6px;
+    color: #4a5a6a;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.1s;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .quickBtnOn {
+    border-color: #3dd68c;
+    color: #3dd68c;
+    background: rgba(61,214,140,0.08);
+  }
+
+  /* SL / TP row */
+  .slTpRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .slTpBtn {
+    padding: 6px 14px;
+    background: #0d1520;
+    border: 1px solid #1a2535;
+    border-radius: 6px;
+    color: #4a5a6a;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s;
+  }
+
+  .slTpOn {
+    border-color: #f03f45;
+    color: #f03f45;
+    background: rgba(240,63,69,0.08);
+  }
+
+  .tpOn {
+    border-color: #3dd68c;
+    color: #3dd68c;
+    background: rgba(61,214,140,0.08);
+  }
+
+  .notional {
+    margin-left: auto;
+    font-size: 11px;
+    color: #4a5a6a;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Buy / Sell buttons */
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .sellBtn, .buyBtn {
+    padding: 14px 10px;
+    border-radius: 10px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    transition: opacity 0.12s;
+    border: none;
+  }
+
+  .sellBtn:disabled, .buyBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .sellBtn {
+    background: rgba(240,63,69,0.15);
+    border: 1px solid rgba(240,63,69,0.35);
+  }
+
+  .sellBtn:active { background: rgba(240,63,69,0.3); }
+
+  .buyBtn {
+    background: rgba(61,214,140,0.15);
+    border: 1px solid rgba(61,214,140,0.35);
+  }
+
+  .buyBtn:active { background: rgba(61,214,140,0.3); }
+
+  .actionLabel {
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .sellBtn .actionLabel { color: #f03f45; }
+  .buyBtn .actionLabel { color: #3dd68c; }
+
+  .actionPrice {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.6;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sellBtn .actionPrice { color: #f03f45; }
+  .buyBtn .actionPrice { color: #3dd68c; }
+}

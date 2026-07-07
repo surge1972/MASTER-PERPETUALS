@@ -1,0 +1,25 @@
+.container { display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+.tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.tab {
+  padding: 7px 16px; background: none; border: none;
+  color: var(--text-muted); font-size: 13px; cursor: pointer;
+  font-family: var(--font); border-bottom: 2px solid transparent;
+  transition: all 0.15s;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: #fff; border-bottom-color: var(--blue); }
+.table { flex: 1; overflow-y: auto; }
+.headerRow { color: var(--text-muted) !important; font-size: 12px !important; border-bottom: 1px solid var(--border); }
+.row {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1fr 1fr 1fr 1fr 0.7fr;
+  padding: 8px 14px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(30,35,41,0.5);
+  align-items: center;
+}
+.row:hover:not(.headerRow) { background: rgba(255,255,255,0.02); }
+.empty { padding: 24px; text-align: center; color: var(--text-muted); font-size: 13px; }
+.market { font-weight: 500; color: #fff; }
+.green { color: var(--green); }
+.red   { color: var(--red); }

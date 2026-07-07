@@ -1,0 +1,57 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:           #0a0e13;
+  --panel:        #141920;
+  --panel-light:  #1a2028;
+  --border:       #1e2329;
+  --border-light: #2a3340;
+  --text:         #e1e4e8;
+  --text-muted:   #8a8f98;
+  --text-dim:     #6c757d;
+  --green:        #3dd68c;
+  --green-dim:    rgba(61,214,140,0.1);
+  --red:          #f03f45;
+  --red-dim:      rgba(240,63,69,0.1);
+  --blue:         #4a9eff;
+  --blue-dim:     rgba(74,158,255,0.1);
+  --font:         -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --mono:         'JetBrains Mono', 'Courier New', monospace;
+}
+
+[data-theme="light"] {
+  --bg:           #F0F2F5;
+  --panel:        #FFFFFF;
+  --panel-light:  #F7F8FA;
+  --border:       #E0E4EA;
+  --border-light: #CDD2DA;
+  --text:         #0D1B2A;
+  --text-muted:   #5A6B7D;
+  --text-dim:     #8A96A3;
+  --green:        #0F9B58;
+  --green-dim:    rgba(15,155,88,0.1);
+  --red:          #D93025;
+  --red-dim:      rgba(217,48,37,0.1);
+  --blue:         #1A6FC4;
+  --blue-dim:     rgba(26,111,196,0.1);
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  overflow: hidden;
+}
+
+/* Remove browser number input spinners globally */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

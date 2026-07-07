@@ -1,0 +1,25 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+:global(.main-container) {
+  display: grid;
+  grid-template-columns: 1fr 280px 400px;
+  grid-template-rows: 1fr auto;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+:global(.left-panel)   { display: flex; flex-direction: column; overflow: hidden; border-right: 1px solid var(--border); }
+:global(.middle-panel) { display: flex; flex-direction: column; overflow: hidden; border-right: 1px solid var(--border); }
+:global(.right-panel)  { display: flex; flex-direction: column; overflow: hidden; }
+:global(.bottom-panel) {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+  max-height: 200px;
+}
