@@ -92,8 +92,12 @@
 .opt:hover { background: #1e2d3d; color: #fff; }
 .opt.optActive { color: #fff; font-weight: 600; }
 
-/* Bids side */
-.bidsSide { display: flex; flex-direction: column; }
+/* Bids side — bottom half, scrolls independently so bid depth is visible */
+.bidsSide {
+  display: flex; flex-direction: column;
+  flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: #1e2329 transparent;
+}
 
 /* Bottom bar aliases */
 .allInstr {
@@ -136,16 +140,22 @@
 .colHead span:last-child { text-align: right; }
 .colHead span:nth-child(2) { text-align: right; }
 
-/* Book body */
+/* Book body — fixed-height flex column: asks (top) | spread (locked middle) | bids (bottom).
+   The body itself does NOT scroll; each side scrolls, so the spread is hard-anchored center. */
 .bookBody {
-  flex: 1; overflow-y: auto; overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: #1e2329 transparent;
+  flex: 1; min-height: 0;
+  display: flex; flex-direction: column;
+  overflow: hidden;
 }
 
 /* Sides */
 .side { display: flex; flex-direction: column; }
-.asksSide { justify-content: flex-end; }
+/* Asks side — top half, scrolls independently, rows anchored to the spread (bottom) */
+.asksSide {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: #1e2329 transparent;
+}
 
 /* Individual row */
 .row {
